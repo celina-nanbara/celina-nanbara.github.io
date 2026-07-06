@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK V2 Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#181320; --paper:#FAF8FC; --card:#FFFFFF; --violet:#5B2C86; --violet-d:#3F1D5E;
+  --lilac:#F1ECF7; --line:#E6E0F0; --muted:#6E6980;
+  --red:#C0392B; --red-bg:#FBE7E3; --amber:#B26B08; --amber-bg:#FBEFD6;
+  --green:#2E7D5B; --green-bg:#E2F0E7; --grey:#6E6980; --grey-bg:#ECEAF0;
+  --disp:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(120deg,var(--violet-d),var(--violet));color:#fff}
+.topgrid{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:26px 0 22px;flex-wrap:wrap}
+.brand h1{font-family:var(--disp);font-weight:600;font-size:27px;letter-spacing:-.01em;margin:0}
+.brand p{margin:4px 0 0;color:#D9C9EC;font-size:13px}
+.launch{text-align:right;font-family:var(--mono)}
+.launch .n{font-family:var(--disp);font-weight:700;font-size:40px;line-height:1;color:#fff}
+.launch .lbl{color:#D9C9EC;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-top:6px}
+.launch .upd{color:#B79FD1;font-size:10.5px;margin-top:10px;letter-spacing:.06em}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(250,248,252,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tools{display:flex;gap:12px;align-items:center;padding:12px 0;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--lilac);border-radius:9px;padding:3px}
+.seg button{font-family:var(--disp);font-weight:500;font-size:13px;border:0;background:transparent;color:var(--violet-d);padding:7px 15px;border-radius:7px;cursor:pointer}
+.seg button[aria-selected="true"]{background:#fff;color:var(--violet);box-shadow:0 1px 2px rgba(63,29,94,.14)}
+.ctrl{font-family:var(--body);font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:var(--ink)}
+.ctrl:focus-visible,.seg button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+#search{flex:1;min-width:170px}
+.count{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.summary{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
+.chip{font-family:var(--mono);font-size:11px;padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.chip b{color:var(--ink);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%}
+main{padding:8px 0 60px}
+.stage{margin-top:26px}
+.stage-h{display:flex;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--violet);padding-bottom:7px;margin-bottom:14px}
+.stage-h .name{font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--violet-d);text-transform:uppercase}
+.stage-h .c{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--grey);border-radius:12px;padding:15px 17px 16px;margin-bottom:11px;transition:border-color .15s,box-shadow .15s}
+.card:hover{box-shadow:0 4px 18px rgba(63,29,94,.08)}
+.card .title{font-family:var(--disp);font-weight:500;font-size:15.5px;line-height:1.35;margin:0 0 9px;padding-right:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.pill{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:500;letter-spacing:.02em}
+.tag{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:20px;background:var(--lilac);color:var(--violet-d)}
+.pri{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:20px;display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.f.full{grid-column:1/-1}
+.f .k{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-bottom:2px}
+.f .v{font-size:13px}
+.f .v.detail{color:var(--muted);font-size:12.5px}
+.f .v.answer{background:var(--lilac);border-radius:7px;padding:8px 10px}
+.empty{padding:40px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+@media(max-width:640px){.fields{grid-template-columns:1fr}.launch{text-align:left}.topgrid{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.card{animation:none!important}}
+.card{animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="topgrid">
+  <div class="brand"><h1>UK V2 Tracker</h1><p>Open questions &amp; risks &middot; Ophelos &rarr; Intrum UK migration</p></div>
+  <div class="launch"><div class="n" id="days">--</div><div class="lbl">days to launch &middot; 11 Sep 2026</div><div class="upd" id="upd"></div></div>
+</div></div></header>
+<div class="toolbar"><div class="wrap"><div class="tools">
+  <div class="seg" role="tablist" aria-label="View">
+    <button role="tab" aria-selected="true" data-view="questions">Questions</button>
+    <button role="tab" aria-selected="false" data-view="risks">Risks</button>
+  </div>
+  <input id="search" class="ctrl" type="search" placeholder="Search questions, owners, notes...">
+  <select id="stage" class="ctrl" aria-label="Filter by lifecycle stage"></select>
+  <select id="status" class="ctrl" aria-label="Filter by status"></select>
+  <span class="count" id="count"></span>
+</div></div></div>
+<div class="wrap"><div class="summary" id="summary"></div></div>
+<main class="wrap" id="main"><div class="empty">Loading tracker...</div></main>
+<footer class="wrap"><div class="wrap" style="padding:0">Data loaded from data.json. Refresh to see the latest. Sensitive figures (e.g. bank account numbers) are deliberately excluded.</div></footer>
+<script>
+let DATA=null; let view="questions";
+const STAGES=["Onboarding & Contract","Ingestion & Placement","Communications","Payments / Plans / Settlements","Customer Care","Closures & Updates","Reporting & Finance","Account Management & Governance"];
+const SC={ "Open":"red","In progress":"amber","Partially answered":"amber","To confirm (legal)":"amber","To scope":"amber","Answered":"green","Parked":"grey" };
+const RC={ "On track":"green","In progress":"amber","At risk":"red","To scope":"amber" };
+const HUE={red:["var(--red)","var(--red-bg)"],amber:["var(--amber)","var(--amber-bg)"],green:["var(--green)","var(--green-bg)"],grey:["var(--grey)","var(--grey-bg)"]};
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function pill(txt,hue){const[f,b]=HUE[hue]||HUE.grey;return `<span class="pill" style="background:${b};color:${f}">${esc(txt)}</span>`}
+function rail(hue){return (HUE[hue]||HUE.grey)[0]}
+function priTag(p){const h=p==="High"?"red":p==="Med"?"amber":"grey";return `<span class="pri"><span class="dot" style="background:${rail(h)}"></span>${esc(p||"-")}</span>`}
+function field(k,v){if(!v)return "";const cls=(k==='Current answer / decision'?' answer':'')+(k==='Detail'?' detail':'');return `<div class="f full"><div class="k">${k}</div><div class="v${cls}">${esc(v)}</div></div>`}
+function field2(k,v){if(!v)return "";return `<div class="f"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`}
+function initFilters(){
+  const st=document.getElementById('stage'), ss=document.getElementById('status');
+  st.innerHTML='<option value="">All stages</option>'+STAGES.filter(s=>DATA.questions.some(q=>q.stage===s)).map(s=>`<option>${s}</option>`).join('');
+  const statuses=[...new Set(DATA.questions.map(q=>q.status).filter(Boolean))];
+  ss.innerHTML='<option value="">All statuses</option>'+statuses.map(s=>`<option>${s}</option>`).join('');
+}
+function summary(){
+  const el=document.getElementById('summary');
+  if(view==='questions'){
+    const order=["Open","To confirm (legal)","In progress","Partially answered","To scope","Answered","Parked"];
+    const c={}; DATA.questions.forEach(q=>c[q.status]=(c[q.status]||0)+1);
+    el.innerHTML=order.filter(s=>c[s]).map(s=>`<span class="chip"><span class="dot" style="background:${rail(SC[s])}"></span>${s} <b>${c[s]}</b></span>`).join('');
+  }else{
+    const order=["At risk","In progress","To scope","On track"];
+    const c={}; DATA.risks.forEach(r=>c[r.rag]=(c[r.rag]||0)+1);
+    el.innerHTML=order.filter(s=>c[s]).map(s=>`<span class="chip"><span class="dot" style="background:${rail(RC[s])}"></span>${s} <b>${c[s]}</b></span>`).join('');
+  }
+}
+function render(){
+  const main=document.getElementById('main');
+  const term=document.getElementById('search').value.toLowerCase();
+  document.getElementById('stage').style.display=view==='questions'?'':'none';
+  document.getElementById('status').style.display=view==='questions'?'':'none';
+  summary();
+  if(view==='questions'){
+    const stf=document.getElementById('stage').value, ssf=document.getElementById('status').value;
+    const match=q=>(!stf||q.stage===stf)&&(!ssf||q.status===ssf)&&(!term||[q.question,q.detail,q.owner,q.stakeholders,q.answer,q.next].join(' ').toLowerCase().includes(term));
+    const items=DATA.questions.filter(match);
+    document.getElementById('count').textContent=items.length+' / '+DATA.questions.length+' questions';
+    let html='';
+    STAGES.forEach(st=>{
+      const g=items.filter(q=>q.stage===st); if(!g.length)return;
+      html+=`<section class="stage"><div class="stage-h"><span class="name">${esc(st)}</span><span class="c">${g.length}</span></div>`;
+      g.forEach(q=>{
+        html+=`<article class="card" style="border-left-color:${rail(SC[q.status])}">
+          <h3 class="title">${esc(q.question)}</h3>
+          <div class="tags">${pill(q.status,SC[q.status])}${priTag(q.priority)}${q.market?`<span class="tag">${esc(q.market)}</span>`:''}</div>
+          <div class="fields">${field2('Owner',q.owner)}${field2('Stakeholders',q.stakeholders)}${field('Detail',q.detail)}${field('Current answer / decision',q.answer)}${field('Next step',q.next)}</div>
+        </article>`;
+      });
+      html+='</section>';
+    });
+    main.innerHTML=html||'<div class="empty">No questions match those filters.</div>';
+  }else{
+    const match=r=>(!term||[r.area,r.owner,r.notes,r.next].join(' ').toLowerCase().includes(term));
+    const items=DATA.risks.filter(match);
+    document.getElementById('count').textContent=items.length+' / '+DATA.risks.length+' risks';
+    let html='<section class="stage"><div class="stage-h"><span class="name">Risk register</span><span class="c">in priority order</span></div>';
+    items.forEach(r=>{
+      html+=`<article class="card" style="border-left-color:${rail(RC[r.rag])}">
+        <h3 class="title">${esc(r.area)}</h3><div class="tags">${pill(r.rag,RC[r.rag])}</div>
+        <div class="fields">${field('Owner',r.owner)}${field('Notes',r.notes)}${field('Next step',r.next)}</div>
+      </article>`;
+    });
+    main.innerHTML=items.length?html+'</section>':'<div class="empty">No risks match that search.</div>';
+  }
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  view=b.dataset.view;
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  render();
+}));
+['search','stage','status'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+async function boot(){
+  try{
+    const r=await fetch('data.json',{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status);
+    DATA=await r.json();
+  }catch(e){
+    document.getElementById('main').innerHTML='<div class="empty">Could not load data.json.<br>On GitHub Pages this works automatically. To preview locally, serve the folder over http (e.g. <b>python3 -m http.server</b>) rather than opening the file directly.</div>';
+    return;
+  }
+  document.getElementById('upd').textContent='Updated '+(DATA.updated||'');
+  const d=Math.max(0,Math.ceil((new Date(DATA.launch)-new Date())/864e5));
+  document.getElementById('days').textContent=isNaN(d)?'--':d;
+  initFilters(); render();
+}
+boot();
+</script>
+</body>
+</html>
