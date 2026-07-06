@@ -51,7 +51,7 @@ Look for anything dated after `data.json`'s `updated` value.
 ```
 
 - **Lifecycle stages** (order): Onboarding & Contract, Ingestion & Placement, Communications, Payments / Plans / Settlements, Customer Care, Closures & Updates, Reporting & Finance, Account Management & Governance.
-- **Question status**: Open, To confirm (legal), In progress, Partially answered, To scope, Answered, Parked.
+- **Question status**: Open, To confirm (legal), In progress, Partially answered, Answered, Parked.
 - **Risk RAG**: At risk, In progress, To scope, On track.
 - **Priority**: High, Med, Low. **Market**: UK, IE, UK&IE.
 
