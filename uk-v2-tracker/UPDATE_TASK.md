@@ -34,6 +34,8 @@ Look for anything dated after `data.json`'s `updated` value.
 5. Exclude sensitive figures. Record that details were received and the entity involved, never the numbers.
 6. Set `updated` to today's date (format like "3 Jul 2026").
 7. Add a new row only for a genuinely new question or risk; keep it under the right lifecycle stage.
+8. Write `detail`, `answer` and `next` as short, concise fragments. When a field has more than one distinct point, write each point on its own line prefixed with `• ` (the dashboard renders multi-line fields as a bullet list automatically; single-line fields render as plain text). Keep each bullet to one sentence where possible.
+9. Never include content that reads as negative feedback, criticism, or a complaint about a named stakeholder (pace, competence, responsiveness, etc.) — even if it appeared that way in a source email, meeting note, or Slack message. Reframe as a neutral, substantive open item instead (what needs deciding/owning/building), not as commentary on who is or isn't performing. This applies especially to the Account Management & Governance stage: keep those questions focused on structural topics — who from Intrum UK owns day-to-day account management, who runs MBRs/QBRs and how often, how complaints/disputes are handled — not on critiques of any team's delivery pace.
 
 ## Data schema (`data.json`)
 

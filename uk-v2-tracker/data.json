@@ -1,95 +1,95 @@
 {
-  "updated": "3 Jul 2026",
+  "updated": "9 Jul 2026",
   "launch": "2026-09-11",
   "questions": [
     {
       "stage": "Onboarding & Contract",
       "question": "Per-client novation sequencing and hard cut-off date",
-      "detail": "Sequencing of novation per client. Legal (George) has confirmed V1 and V2 can run in parallel provided the client approves and Ophelos collects on behalf of Intrum UK, so a hard cut-off (novation date = migration date) is no longer required.",
+      "detail": "Legal (George) confirmed V1 and V2 can run in parallel if the client approves and Ophelos collects on behalf of Intrum UK — no hard cut-off needed.",
       "market": "UK&IE",
       "owner": "Celina N / Fran B",
       "stakeholders": "Paddy G, Roman K, Sam C, George B (legal), Paul V, Neil B, Luke T, Lily O (legal), client",
       "priority": "High",
       "status": "In progress",
-      "answer": "George confirmed V1 and V2 can run in parallel, provided the client approves and Ophelos collects on behalf of Intrum UK, so no hard cut-off is needed. V1 Client Novation Progress group now meeting (Fran B, Paddy G, Lily O, Paul V, Luke T, Phil H, Neil B). Phased migration starting with Philips. V2 launch 11 Sep; key accounts from October. Metro Bank kick-off Tue 7 Jul.",
-      "next": "Progress per-client novation via the novation working group; confirm the client-approval step for parallel running; prep Metro Bank for 7 Jul."
+      "answer": "• V1 Client Novation Progress group meets weekly (Fran B, Paddy G, Lily O, Paul V, Luke T, Phil H, Neil B); Paul V and Luke T now also attend the Wednesday UK SteerCo.\n• Novation live with Oodle (kicked off 3 Jul; DD scope covers BCP, DR, SLAs, data protection, subcontracting; on-site visit planned Aug) and Virgin Media (go-live plan call held 8 Jul).\n• Manuel Poot's contractual guidance: Philips needs no novation instrument (Intrum UK is already the contracting supplier — internal allocation only); Klarna uses an Accession Agreement, not a novation letter; Huurflits/Rentfinder needs a novation letter.\n• Three: re-engagement needed, may escalate via a procurement contact.\n• Metro Bank (Wave 3, highest complexity, banking-regulated): kick-off held early Jul; follow-up session 16 Jul.\n• Target: indicative client-by-client migration plan on paper by end Jul/early Aug.",
+      "next": "• Progress Oodle and Virgin Media due diligence.\n• Re-engage Three via procurement.\n• Trigger the novation letter for Huurflits/Rentfinder.\n• Confirm Klarna's Accession Agreement route with Manuel."
     },
     {
       "stage": "Ingestion & Placement",
       "question": "How do we migrate existing V1 cases to V2, by cohort?",
-      "detail": "Cohorts: no engagement, active payment plans, partial payments, broken promises/plans, DMPs, vulnerable customers. Migrating plans/partial payments is complex (different data schemas).",
+      "detail": "Cohorts: no engagement, active plans, partial payments, broken promises/DMPs, vulnerable customers. V1 book: ~64K cases, ~£30M debt, ~2,000 payment plans (mostly Oodle & Klarna), ~24 DMP cases, ~2,600 flagged vulnerable.",
       "market": "UK&IE",
       "owner": "Celina N",
-      "stakeholders": "Ellie H, Roman K, Sam C",
+      "stakeholders": "Ellie H, Roman K, Sam C, Graham",
       "priority": "High",
       "status": "In progress",
-      "answer": "Phased migration starting with Philips (single client) to limit risk (V1 Plan, 2 Jul). Exclude cases nearing the 35-day closure threshold to simplify scope. Automated user redirects + debt-based migration; payment data follows existing mapping. Key accounts targeted from October. Parallel running now confirmed by Legal, so the V1 book can wind down alongside V2 rather than needing a hard exit.",
-      "next": "Analyse case volumes by closing threshold to set migration scope; decide loading historical data onto V2 vs a Databricks interface; investigate Stripe Connect mapping for migration."
+      "answer": "• Preferred approach: migrate all V1 payment plans to V2 to avoid running platforms in parallel. Fallback (last resort): V1 keeps collecting into the Ophelos account while V2 runs in parallel, with client agreement — the goal remains to surrender the FCA licence as soon as possible.\n• 9 Jul migration review: parallel-running approach agreed with a 30-day overlap to manage risk; Qualco ingestion delayed; Stripe mandate requirements for payment plans being validated (Graham).\n• Data-driven migration threshold for open cases in progress (Mike analysing volumes); broken V1 payment plans move to V2 as standard re-engagement; client-specific disputes resolved pre-migration.\n• Vulnerability tags maintained through migration for compliance audits; historical data to be secured via Databricks.\n• Debt management companies to be notified of the bank account change (Aello → Intrum).\n• Migration is decoupled from go-live — the platform can be live before migration is complete.",
+      "next": "• Confirm the case-volume migration threshold (Mike's analysis).\n• Confirm compliance requirements for migrating vulnerable-customer data with Arjun P/Matthew H.\n• Notify DMCs of the bank account change.\n• Share the 9 Jul migration meeting output with Fran B's team."
     },
     {
       "stage": "Ingestion & Placement",
       "question": "Wave-1 client selection and ingestion feasibility",
-      "detail": "Philips is multinational (UK/IE/FR in one file) - more complex than thought. Three & Virgin Media are IE (IE infra not yet set up). Metro Bank needs Qualco integration and expects long DD.",
+      "detail": "Three confirmed clients for go-live, replacing the earlier Philips-first plan: BP Pulse, Prima, and Oodle as a hedge.",
       "market": "UK&IE",
       "owner": "Celina N / Ellie H",
-      "stakeholders": "Paddy G, Roman K, Sam C, Sharon C",
+      "stakeholders": "Paddy G, Neil B, Luke T, Fran B, Roman K, Sam C",
       "priority": "High",
       "status": "In progress",
-      "answer": "Philips confirmed as the phased-migration start (V1 Plan, 2 Jul). Ellie in Ireland 1 Jul with Sharon C (Hub); V2 Hub & Klarna update held 2 Jul (Ellie H, Paul, Sam C, Paddy G, Roman K, Amon).",
-      "next": "Confirm wave-1 sequencing with Ellie / Amon following the Ireland trip and 2 Jul Hub update."
+      "answer": "• London Mint dropped entirely — they appointed an alternative debt collection agency.\n• BP Pulse (net new, EV charging): ~200 accounts/month + ~10,000 backlog, CSV integration, 6-week pilot. Onboarding pack sent 8 Jul; DD w/c 20 Jul; UAT sign-off 21 Aug; contract w/c 24 Aug; target go-live 11 Sep.\n• Prima (net new): ~3,500 accounts/month, CSV integration. Commercials review 9 Jul; contract & pack sent 10 Jul; DD w/c 13 Jul; target go-live mid-Sep.\n• Oodle (~500 accounts/month, FCA-regulated): being considered as wave 1.5/hedge — more complex due to regulatory DD; a strong TOM presentation will be key to keeping them on track.\n• Virgin Media (Irish tenant) discussed as a secondary hedge — could start end of Aug but won't be ready for Sep.\n• Risks flagged: legal/DD capacity for BP Pulse and Prima (Fran B checking); Prima's availability during peak holiday season (Luke T checking).",
+      "next": "• Hold BP Pulse and Prima to their DD/UAT timelines.\n• Accelerate Oodle as a hedge (Paul V to sponsor board-level engagement).\n• Monitor Virgin Media as a secondary hedge."
     },
     {
       "stage": "Communications",
       "question": "How are return letters (undeliverables, customer replies) handled for UK/IE in V2?",
-      "detail": "V1 used PO box providers that email scans. Need the V2 equivalent and how scans reach the agent.",
+      "detail": "V1 used PO box providers that email scans; need the V2 equivalent.",
       "market": "UK&IE",
       "owner": "Celina N",
       "stakeholders": "Martin S, Fran B, Adare",
       "priority": "Med",
       "status": "Partially answered",
-      "answer": "Confirmed (Fran, 25 Jun): with Adare, undeliverable mail scans back into Adare and is managed via a returned-mail report (same model as the current Stannp returns process). Note: as of 29 Jun Adare is unresponsive on technical calls; Fran is chasing.",
+      "answer": "• Confirmed (Fran B, 25 Jun): undeliverable mail scans back into Adare, managed via a returned-mail report (same model as the current Stannp process).\n• 8 Jul UK SteerCo confirmed the letters/Adare workstream is now on track.",
       "next": "Confirm how the returned-mail report is ingested (ODE) and routed to customer care for triage."
     },
     {
       "stage": "Communications",
       "question": "Will Adare deliver to Irish addresses, and is ODE configured for IE postage pricing?",
-      "detail": "If Adare covers IE, ODE needs configuring for different IE postage prices; if not, a separate IE provider is needed.",
+      "detail": "If Adare covers IE, ODE needs configuring for IE postage prices; if not, a separate IE provider is needed.",
       "market": "IE",
       "owner": "Celina N",
       "stakeholders": "Martin S, Fran B, Adare",
       "priority": "Med",
       "status": "Open",
-      "answer": "Not yet confirmed. Fran confirmed Adare matches the V1 returns process; whether Adare delivers to Irish addresses is still an open assumption (the supply-chain point referred to Stannp on V1). As of 29 Jun Adare is unresponsive on technical calls; Fran is chasing.",
-      "next": "Confirm with Adare / Fran whether Adare delivers to Irish addresses. If yes, configure ODE for IE postage; if no, scope an IE provider."
+      "answer": "• Not yet confirmed. Fran B confirmed Adare matches the V1 returns process, but Irish delivery coverage is still an open assumption.",
+      "next": "Confirm with Adare whether they deliver to Irish addresses; configure ODE for IE postage if yes, else scope an IE provider."
     },
     {
       "stage": "Communications",
       "question": "Contingency: scope a separate IE letter provider if Adare cannot cover IE",
-      "detail": "Fallback only.",
+      "detail": "Fallback only, if Adare can't cover IE.",
       "market": "IE",
       "owner": "Celina N",
       "stakeholders": "Fran B",
       "priority": "Med",
       "status": "Open",
-      "answer": "Live contingency until Adare IE delivery coverage is confirmed.",
-      "next": "Hold pending confirmation of Adare IE coverage; scope an IE provider if Adare cannot deliver to Irish addresses."
+      "answer": "• Live contingency until Adare's IE coverage is confirmed.",
+      "next": "Hold pending Adare IE confirmation; scope an IE provider if needed."
     },
     {
       "stage": "Communications",
       "question": "Can Vonage provision a +353 Irish shortcode / Sender ID, and what's the lead time?",
-      "detail": "RCS gap doesn't necessarily mean no numbers - check Vonage dashboard/support.",
+      "detail": "RCS gap doesn't necessarily mean no numbers — check the Vonage dashboard/support.",
       "market": "IE",
       "owner": "Shannon L",
       "stakeholders": "Fran G, Roman K, Sam C",
       "priority": "High",
       "status": "In progress",
-      "answer": "IE phone number is now confirmed in scope and Shannon L has started setting it up (26 Jun). IE email domain is pending an Intrum group decision (applies to FR/UK/IE too).",
-      "next": "Confirm Vonage provisioning + lead time for the IE number."
+      "answer": "• IE phone number confirmed in scope; Shannon L progressing setup.\n• UK SMS confirmed no blocker for Sender ID/number in staging & production (Vonage); global brand-protection submission for Intrum in progress.\n• FR SMS: sender ID auth submitted, awaiting phone number allocation.\n• Deadlines reiterated: comms channels ready in staging by 24 Jul (FR) and 31 Jul (UK).",
+      "next": "Confirm Vonage IE lead time; keep FR/UK SMS and email on track for the 24/31 Jul staging deadlines."
     },
     {
       "stage": "Communications",
       "question": "Can we handle inbound SMS (+447 & +353) into one hub (hub.uk.intrum)?",
-      "detail": "Routing of two countries' inbound SMS into a single hub.",
+      "detail": "Routing both countries' inbound SMS into a single hub.",
       "market": "UK&IE",
       "owner": "Shannon L",
       "stakeholders": "Roman K, Sam C",
@@ -107,7 +107,7 @@
       "stakeholders": "Fran G, Simon L, Roman K, Sam C",
       "priority": "High",
       "status": "In progress",
-      "answer": "Shannon L has started the IE domain and phone number (26 Jun). IE email domain is pending an Intrum group decision (which applies across FR/UK/IE). IE phone number already in scope.",
+      "answer": "• Shannon L started the IE domain and phone number (26 Jun); IE phone number already in scope.\n• IE email domain pending an Intrum group decision (applies across FR/UK/IE).\n• Simon L and Fran G are working with Patrik on the domain/DNS changes, escalated to Piotr (infra); domain warming starts once DNS is live.",
       "next": "Track the Intrum group domain decision; confirm a dedicated IE subdomain + sender ID."
     },
     {
@@ -120,31 +120,31 @@
       "priority": "Med",
       "status": "Open",
       "answer": "",
-      "next": "Get IE volume forecast from IE clients."
+      "next": "Get an IE volume forecast from IE clients."
     },
     {
       "stage": "Payments / Plans / Settlements",
       "question": "After novation, can we still receive V1 payment-plan payments into the Ophelos bank account? Can V1 & V2 run simultaneously?",
-      "detail": "This determines whether we can run V1 and V2 in parallel or need a hard exit from V1 on novation.",
+      "detail": "Determines whether V1 and V2 can run in parallel or need a hard exit from V1 on novation.",
       "market": "UK&IE",
       "owner": "Celina N",
       "stakeholders": "George B, Chris C, Fran B",
       "priority": "High",
       "status": "Answered",
-      "answer": "George confirmed V1 and V2 can run in parallel, provided the client approves and Ophelos collects on behalf of Intrum UK. A hard cut-off is not required; residual V1 payments can continue into the Ophelos account and be remitted to Intrum UK. (Supersedes the earlier working position.)",
-      "next": "Design the parallel-running model: client-approval step + Ophelos-collects-on-behalf-of-Intrum-UK flow (see residual-funds / payout rows)."
+      "answer": "• George confirmed V1 and V2 can run in parallel if the client approves and Ophelos collects on behalf of Intrum UK — no hard cut-off required; residual V1 payments continue into the Ophelos account and are remitted to Intrum UK.\n• 9 Jul migration review confirmed a 30-day parallel-running overlap to manage transition risk.",
+      "next": "Design the parallel-running model: client-approval step + Ophelos-collects-on-behalf-of-Intrum-UK flow (see residual-funds/payout rows)."
     },
     {
       "stage": "Payments / Plans / Settlements",
       "question": "Process for redirecting residual V1 funds and processing payout files",
-      "detail": "Some V1 payments will keep flowing into the Ophelos account after cut-off - need a redirect + payout process.",
+      "detail": "Some V1 payments will keep flowing into the Ophelos account after cut-off — needs a redirect + payout process.",
       "market": "UK&IE",
       "owner": "Chris C",
       "stakeholders": "",
       "priority": "High",
-      "status": "Open",
-      "answer": "With parallel running confirmed by Legal, Ophelos will collect on behalf of Intrum UK during the transition, so V1 receipts continue into the Ophelos account and are remitted to Intrum UK. The remittance / payout-file process is still to be defined.",
-      "next": "Define the collect-on-behalf remittance and payout-file process with Chris C / Finance."
+      "status": "In progress",
+      "answer": "• With parallel running confirmed, Ophelos collects on behalf of Intrum UK during transition; V1 receipts continue into the Ophelos account and are remitted to Intrum UK.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a separate bank account per client, simplifying admin.\n• Remittance/payout-file process still to be defined.",
+      "next": "Define the collect-on-behalf remittance and payout-file process with Chris C/Finance, building on the confirmed Atlar reconciliation approach."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -152,23 +152,23 @@
       "detail": "What's needed to take V2 payments in Intrum UK via Stripe.",
       "market": "UK",
       "owner": "Lana T",
-      "stakeholders": "Chia-Ling S, Veronica A, Chris C, Roman K, Sam C",
+      "stakeholders": "Chia-Ling S, Veronica A, Chris C, Roman K, Sam C, Phil H",
       "priority": "High",
       "status": "In progress",
-      "answer": "Model agreed (Stripe Connect & V2 Payments, 1 Jul): clients own their Stripe Connect accounts (manage their own KYC); the platform retains super-admin for payout config and fee allocations. UK & FR use specific banks for fund flows; staging needs extra setup for EUR transactions and IE client testing. A dedicated staging IE Stripe Connect account is being set up (Paddy G). Staging Connect account already configured for Intrum UK (22 Jun).",
-      "next": "Celina to contact Fran to set up the Connect account and send the registration form; Paddy G to create the staging IE account; confirm staging readiness; Greg to confirm third-party KYC admin permissions; investigate Stripe Connect mapping for migration."
+      "answer": "• Model agreed (1 Jul): clients own their Stripe Connect accounts (manage their own KYC); the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress (Paddy G).\n• Open question: does Stripe act as both acquirer and PSP, or does WorldPay remain the acquirer with NatWest as the bank?\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Access management for Stripe Connect (super-admin vs operational access) still needs to be defined.\n• Charly De Munter identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil H.",
+      "next": "• Complete Phil H's Stripe onboarding form.\n• Confirm the acquirer model and Merchant IDs.\n• Define Stripe Connect access management.\n• Loop in Charly De Munter or Chris C."
     },
     {
       "stage": "Payments / Plans / Settlements",
       "question": "Verify the NatWest account can be used for IE clients",
-      "detail": "Confirm the UK local account can receive IE client payments. Note HSBC vs existing Intrum UK / NatWest account was raised as an alternative for UK.",
+      "detail": "Confirm the UK local account can receive IE client payments. HSBC was raised as an alternative for UK but is no longer in play.",
       "market": "IE",
       "owner": "Celina N",
       "stakeholders": "Fran B, Doug D, Cian D",
       "priority": "High",
-      "status": "Open",
-      "answer": "NatWest account details received (Intrum UK Limited / 'Ophelos Collections', 29 Jun). A NatWest meeting is scheduled for Mon 6 Jul (NatWest, Doug D, Cian D, Fran B, Chris C, Roman K, Sam C) to progress. Whether the account can take IE client payments is to be confirmed at/after that meeting.",
-      "next": "Confirm IE payment capability at the NatWest meeting on 6 Jul."
+      "status": "In progress",
+      "answer": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul) and progressing to project initiation.\n• Ophelos proposed starting with end-of-day statements and one daily payment file.\n• Whether the account can take IE client payments is still to be confirmed.",
+      "next": "Confirm IE payment capability with NatWest; agree statement/payment-file frequency."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -179,32 +179,32 @@
       "stakeholders": "Fran B, Phil H, Chris K, Matthew H, Arjun P",
       "priority": "High",
       "status": "In progress",
-      "answer": "Prototype demoed to Phil H and Chris K and agreed to move forward (2 Jul); awaiting Intrum UK internal sign-off. Still to design the end-to-end vulnerability flow (where form data sits, customer/agent views, 6-month review) with Matthew H, Arjun P and Ellie H.",
-      "next": "Await Intrum UK internal sign-off; design the end-to-end vulnerability flow with Matthew H, Arjun P, Ellie H."
+      "answer": "• Prototype approved by Phil H and Chris K (2 Jul); presented to the Intrum UK MMT for sign-off.\n• Celina N sending the I&E/3PDM workflow Figma design to Fran B.\n• End-to-end vulnerability flow (form data storage, customer/agent views, 6-month review) still to be designed with Matthew H, Arjun P and Ellie H.",
+      "next": "Await MMT sign-off; send the Figma design to Fran B; design the end-to-end vulnerability flow."
     },
     {
       "stage": "Customer Care",
       "question": "Will UK and IE agents share one Hub instance or separate URLs?",
-      "detail": "Hub is operator/client-scoped today, not market-scoped - no market-routing logic exists. If shared: how to surface two email senders + two phone numbers without confusing agents (no 'send via IE vs UK channel' concept today). If separate: do agents log into both, and how are cross-market cases handled?",
+      "detail": "Hub is operator/client-scoped today, not market-scoped — no market-routing logic exists yet.",
       "market": "UK&IE",
       "owner": "Celina N",
       "stakeholders": "Ellie H, Wayne P, Roman K, Sam C",
       "priority": "High",
       "status": "In progress",
-      "answer": "Discussed with Wayne offline (today): the multinational hub set-up used for Klarna could be applied to UK/IE, but it won't be ready for the 11 Sep go-live. So at launch, onboard UK clients onto a UK hub and IE clients onto an IE hub, then merge into a single hub later. V1 gave IE its own domain/number/PO box; Shannon recommended the same for V2 (17 Jun).",
-      "next": "Plan a UK hub + IE hub for launch; scope the later single-hub merge (multinational set-up like Klarna)."
+      "answer": "• At launch: UK clients on a UK hub, IE clients on an IE hub, merging into a single hub later (multinational set-up, as used for Klarna).\n• Multinational hub workshop held to refine requirements — this build isn't Klarna-specific; it's the foundation for any multinational client, including Philips, and is needed for both the FR and UK go-lives.\n• Separately, restructuring Irish operations under the UK remit is being debated; a decision is pending, tied to Stripe/banking readiness for the September timeline.",
+      "next": "Finalise the UK hub + IE hub launch plan; scope the later single-hub merge; resolve whether Irish operations sit under the UK remit."
     },
     {
       "stage": "Customer Care",
       "question": "How will agents operate across the UK and IE hubs (dedicated per market or toggling, and cross-hub request handling)?",
-      "detail": "With two hubs at launch, define the day-to-day operating model: whether agents are dedicated to a market or toggle between hubs (toggling is inefficient), and how cross-hub requests are handled.",
+      "detail": "With two hubs at launch: are agents dedicated per market or toggling, and how are cross-hub requests handled?",
       "market": "UK&IE",
       "owner": "Celina N",
       "stakeholders": "Ellie H, Roman K, Sam C, Fran B, Phil H",
       "priority": "Med",
       "status": "Open",
-      "answer": "Follows from the two-hub launch approach (row 17).",
-      "next": "Define the agent operating model across the UK and IE hubs: market-dedicated vs multi-market, and cross-hub request handling."
+      "answer": "• Follows from the two-hub launch approach (see Hub instance question above).",
+      "next": "Define the agent operating model: market-dedicated vs multi-market, and cross-hub request handling."
     },
     {
       "stage": "Customer Care",
@@ -216,7 +216,7 @@
       "priority": "Med",
       "status": "Open",
       "answer": "",
-      "next": "Define triage workflow once returned-mail report ingestion is confirmed."
+      "next": "Define the triage workflow once returned-mail report ingestion is confirmed."
     },
     {
       "stage": "Customer Care",
@@ -224,35 +224,35 @@
       "detail": "Routing both countries' inbound calls into a single hub.",
       "market": "UK&IE",
       "owner": "Celina N",
-      "stakeholders": "Ellie H, Fran B",
+      "stakeholders": "Ellie H, Fran B, Jacopo A",
       "priority": "High",
       "status": "Partially answered",
-      "answer": "Confirmed UK & IE both use AWS Connect for inbound (25 Jun); one number (0333 999 8004) to start. Caveat: Front doesn't exist in V2, so inbound caller-ID/record handling is a gap (call-notes feature being built). [Cross-ref: Risk - Telephony]",
-      "next": "Confirm inbound number routing for both countries and the inbound-record approach."
+      "answer": "• UK & IE both use AWS Connect for inbound; one number to start.\n• AWS is decommissioning Pinpoint end of October — outbound dialing will be built on a new in-house solution instead, avoiding double effort.\n• Outbound dialing at scale won't be available for the first 2–3 weeks post go-live, but manual dialing works meanwhile and launch volumes don't need predictive dialing.\n• Inbound is the higher priority for day one; inbound call-results files aren't generated yet (confirmed by Rob L/David J) — team pushing to resolve this gap.\n• AWS disposition codes shared (7 Jul); still confirming codes for unanswered/abandoned calls and re-enlisting rules. [Cross-ref: Risk - Telephony]",
+      "next": "Resolve the inbound call-results file gap; confirm disposition-code handling for unanswered/abandoned calls; complete SFTP IP whitelisting."
     },
     {
       "stage": "Customer Care",
       "question": "Customer ops resourcing: Day-1 headcount per market and the Ophelos-vs-V2 agent split / phasing during transition",
-      "detail": "Day-1 FTE per market depends on wave-1 volumes; the transition split and phasing depend on how many agents transfer under TUPE.",
+      "detail": "Day-1 FTE per market depends on wave-1 volumes; transition split and phasing depend on TUPE crossover.",
       "market": "UK&IE",
       "owner": "Celina N",
-      "stakeholders": "Paddy G, Will R (HR), Roman K, Sam C, Fran B, Lynn K (HR)",
+      "stakeholders": "Paddy G, Will R (HR), Roman K, Sam C, Fran B, Lynn K (HR), Gavin F",
       "priority": "High",
-      "status": "Open",
-      "answer": "Phil drafting a TOM for V2 FTE requirements for the 11 Sep launch; phasing depends on TUPE crossover. [Cross-ref: Risk - Customer Ops & TUPE]",
-      "next": "Size Day-1 FTE per market off wave-1 volumes; agree the Ophelos-vs-V2 split and phasing once TUPE crossover numbers are known."
+      "status": "In progress",
+      "answer": "• Phil H's first TOM draft due 17 Jul; to be reviewed with Fran B and Celina N to set the project plan.\n• Gavin F on-site with Phil H this week to support TOM development; new operational stakeholders being added.\n• Outstanding: complaints handling, dispute/query exception management, special-case accessibility (e.g. Braille, IVR payment line), queue management, omni-channel handoff.\n• Plan to reuse existing Portugal/France operational workflows as a starting template, via joint operational workshops with the UK team. [Cross-ref: Risk - Customer Ops & TUPE]",
+      "next": "Deliver and review the TOM draft (17 Jul); size Day-1 FTE per market off wave-1 volumes; agree phasing once TUPE crossover is known."
     },
     {
       "stage": "Customer Care",
       "question": "Vulnerable customer handling across migration and BAU",
-      "detail": "Ensure V1 vulnerability protections carry over and are applied in V2.",
+      "detail": "Ensure V1 vulnerability protections carry over and apply in V2.",
       "market": "UK&IE",
       "owner": "Celina N",
       "stakeholders": "Arjun P, Fran B, Phil H",
       "priority": "High",
       "status": "Open",
-      "answer": "[Cross-ref: Risk - Vulnerability/DMP]",
-      "next": "Confirm vulnerable-customer policy parity V1->V2 and migration handling."
+      "answer": "• See Risk: Vulnerability/DMP for the latest DMP workflow progress.",
+      "next": "Confirm vulnerable-customer policy parity V1→V2, and migration handling."
     },
     {
       "stage": "Customer Care",
@@ -260,11 +260,11 @@
       "detail": "Third-party debt management ingestion + flagging. Third-party side is not fully automated.",
       "market": "UK&IE",
       "owner": "Celina N",
-      "stakeholders": "Ellie H, Fran B, David L",
+      "stakeholders": "Ellie H, Fran B, David L, Phil H, Gavin F",
       "priority": "High",
       "status": "In progress",
-      "answer": "Desired outcome: ingest + flag to stop comms when a DMC flag is present, re-engage on DMC closure. Loop Phil & Gavin (not David Lang). David Lang back 13 Jul -> ~2 weeks to agree a simplified internal process. [Cross-ref: Risk - Vulnerability/DMP]",
-      "next": "Celina & Ellie to map the 3PDM process before 13 Jul."
+      "answer": "• Proposed 3PDM workflow shared with Fran B (8 Jul): Ophelos updates balance adjustments and pauses comms based on DMP info in the reconciled file; Ophelos can't detect a broken DMP from a missed payment, since V2 can't yet store third-party payment plans; Intrum UK reconciles and manages the DMC relationship directly.\n• DMP workshop to be scheduled with David Lang (back 13 Jul), Phil H and Leetta. [Cross-ref: Risk - Vulnerability/DMP]",
+      "next": "Hold the DMP workshop once David Lang is back (w/c 13 Jul); confirm how 3PDM payments are captured for invoicing."
     },
     {
       "stage": "Closures & Updates",
@@ -286,8 +286,8 @@
       "owner": "Chris C",
       "stakeholders": "",
       "priority": "Med",
-      "status": "Open",
-      "answer": "Ties to the collect-on-behalf model now that parallel running is confirmed. V1 receipts remitted to Intrum UK need a payout-file and reconciliation process.",
+      "status": "In progress",
+      "answer": "• Ties to the confirmed collect-on-behalf model; V1 receipts remitted to Intrum UK need a payout-file and reconciliation process.\n• Atlar integration confirmed as the reconciliation approach, replacing per-client bank accounts.",
       "next": "Define payout-file production and reconciliation for V1 receipts remitted to Intrum UK."
     },
     {
@@ -298,21 +298,33 @@
       "owner": "Chris C",
       "stakeholders": "Fran B, Doug D, Cian D",
       "priority": "Med",
-      "status": "Open",
-      "answer": "Commission/fee invoicing to clients will be recorded/run through Workday (Intrum UK's accounting system) (Chris, 8 Jun). [Cross-ref: Risk - Invoicing]",
-      "next": "Confirm invoicing process and link to V2 finance/reporting."
+      "status": "In progress",
+      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance."
     },
     {
       "stage": "Account Management & Governance",
-      "question": "Formal review of the V2 client migration run plan",
-      "detail": "29 Jun UK V2 update flagged a lack of client-onboarding updates and the need for a formal run-plan review.",
+      "question": "Day-to-day account management: ownership, MBR/QBR cadence, and complaint/dispute handling",
+      "detail": "Who owns ongoing account management post-transfer, and what cadence clients will experience — a live theme in client conversations, and one Metro Bank and Oodle are expected to probe closely during due diligence.",
       "market": "UK&IE",
       "owner": "Celina N / Fran B",
-      "stakeholders": "Paddy G, Roman K, Sam C, Paul V, Luke T",
+      "stakeholders": "Paddy G, Neil B, Phil H, Gavin F, Roman K, Sam C",
       "priority": "High",
+      "status": "In progress",
+      "answer": "• Neil B is covering day-to-day operational management and leading early client MBRs on an interim basis, alongside his commercial ownership of client relationships.\n• Weekly Wednesday SteerCo is the current governance cadence tracking client-by-client progress; Paul V and Luke T now attend given growing commercial/client dependencies.\n• Phil H's TOM draft (due 17 Jul) will formalise complaints handling, dispute/query exception management, special-case accessibility, queue management and omni-channel handoff — all still open.\n• Gavin F is on-site with Phil H this week to support; joint UK operational workshops are planned, modelled on the France/Portugal approach.",
+      "next": "Review Phil H's TOM draft (17 Jul) with Fran B and Celina N; confirm ownership and cadence for MBRs/QBRs and complaint/dispute handling ahead of Oodle and Metro Bank's due diligence."
+    },
+    {
+      "stage": "Account Management & Governance",
+      "question": "Data retention & deletion process on V2",
+      "detail": "Intrum UK asked for confirmation of the V2 data retention period and deletion process (e.g. after 7 years).",
+      "market": "UK&IE",
+      "owner": "Celina N",
+      "stakeholders": "Arjun P",
+      "priority": "Med",
       "status": "Open",
-      "answer": "Raised at the 29 Jun UK V2 update.",
-      "next": "Fran to get a full run-plan overview from Paul; Sam to send the plan-on-a-page to Fran."
+      "answer": "• Retention is currently set to 7 years by default, but each market can instruct a different period.\n• The deletion process itself hasn't yet been built or confirmed on V2.",
+      "next": "Confirm and build the V2 deletion process; respond to Intrum UK with the retention/deletion policy."
     }
   ],
   "risks": [
@@ -320,57 +332,57 @@
       "area": "Payment provider (Stripe)",
       "owner": "Payments team / Martin S",
       "rag": "On track",
-      "notes": "UK V2 will use Stripe. Model agreed (1 Jul): clients own their Stripe Connect accounts (manage their own KYC); the platform retains super-admin for payout config and fee allocations. A staging Connect account is configured for Intrum UK (22 Jun); a dedicated staging IE account is being set up (Paddy G) and staging needs extra setup for EUR transactions. End-to-end payment test still pending stable staging + cases.",
-      "next": "Celina to set up the Connect account with Fran; Paddy G to create the staging IE account; run the e2e test once staging is ready."
+      "notes": "• Model agreed (1 Jul): clients own their Stripe Connect accounts (KYC); platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress (Paddy G).\n• Open: whether Stripe is both acquirer and PSP, or WorldPay remains acquirer with NatWest as the bank; Merchant IDs not yet confirmed; Stripe Connect access management (super-admin vs operational) still to be defined.\n• Charly De Munter is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil H.",
+      "next": "Complete the Stripe onboarding form; confirm acquirer model, Merchant IDs and access management; run the e2e payment test once staging is ready."
     },
     {
       "area": "Local bank a/c (NatWest) & Atlar",
       "owner": "Doug D / Fran B; Sam C",
-      "rag": "At risk",
-      "notes": "NatWest account details received from Fran B (29 Jun): a single account (Intrum UK Limited / 'Ophelos Collections'); full details in email, not stored here. The Atlar integration is currently blocked; a NatWest meeting is scheduled for Mon 6 Jul (NatWest reps plus Doug D, Cian D, Fran B, Chris C, Roman K, Sam C) to unblock it. Sam C is managing the Atlar integration (UK and FR). Whether the account can take IE client receipts is to be confirmed. The HSBC alternative is no longer in play.",
-      "next": "NatWest meeting Mon 6 Jul to unblock Atlar; Sam C to progress the Atlar integration once bank access is confirmed."
+      "rag": "In progress",
+      "notes": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul), progressing to project initiation.\n• Ophelos proposed end-of-day statements + one daily payment file to start.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a bank account per client.\n• Whether the account can take IE client receipts is still to be confirmed.",
+      "next": "Confirm IE payment capability and payment-file frequency with NatWest; progress the Atlar integration now costs are approved."
     },
     {
       "area": "Letter provider (Adare)",
       "owner": "Martin S; Fran B",
-      "rag": "In progress",
-      "notes": "As of 2 Jul, Adare is back on track (the earlier unresponsiveness on technical calls has resolved). Adare = MailMetrics; API integration in flight. Returns model confirmed by Fran as matching V1 (scan back in + returned-mail report). Whether Adare delivers to Irish addresses is still to be confirmed. Adare shared updated docs via portal (24 Jun). Envelope confirmed C5.",
-      "next": "Complete the API integration; confirm Adare delivers to Irish addresses; configure ODE for IE postage if covered."
+      "rag": "On track",
+      "notes": "• 8 Jul UK SteerCo confirmed the letters/Adare workstream is now on track.\n• Adare = MailMetrics; API integration in flight; returns model matches V1 (scan back in + returned-mail report).\n• Whether Adare delivers to Irish addresses is still to be confirmed.",
+      "next": "Complete the API integration; confirm Adare's Irish delivery coverage; configure ODE for IE postage if covered."
     },
     {
       "area": "Invoicing",
       "owner": "Chris C",
-      "rag": "To scope",
-      "notes": "Commission and fee invoicing from Intrum UK to clients will be recorded/run through Workday (Intrum UK's accounting system, per Chris, 8 Jun). The process and how it connects to V2 finance/reporting is not yet scoped.",
-      "next": "Confirm invoicing process and data flow with Chris / Finance."
+      "rag": "In progress",
+      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance."
     },
     {
       "area": "Telephony (AWS Connect)",
       "owner": "Celina N; Fran B / Jacopo A",
       "rag": "On track",
-      "notes": "UK & IE V2 inbound and outbound calls will run on AWS Connect - Intrum UK is the only market not on Genesys Cloud. End-to-end: V2 -> SFTP file -> AWS Connect -> calls -> SFTP outcome file -> ingested back to V2 (an Intrum-run operation). Contact-list template agreed (17 Jun); call results captured in a 'disposition' column EOD; suppression (e.g. 72h hold after an abandoned call) handled by the Contact Manager on debt ID; Day-1 3-4 FTE handling 500-600 cases/day; one number (0333 999 8004) to start, agents multi-skilled across inbound/outbound. Gap: Front doesn't exist in V2, so inbound caller-ID/record handling is weaker (call-notes feature being built).",
-      "next": "Agree removal/kill-list file + wrap-up code standardisation; SFTP IP whitelisting (Fran / Dan Forrest); run test once SFTP is ready."
+      "notes": "• AWS is decommissioning Pinpoint end of October; outbound dialing will be built on a new in-house solution instead, avoiding double effort — due end of July, full test suite in August, client rollout end Aug–mid Sep.\n• Outbound at scale won't be ready for the first 2–3 weeks post go-live, but this is acceptable since launch volumes don't need predictive dialing; manual dialing works meanwhile.\n• Inbound is the higher day-one priority; inbound call-results files aren't generated yet — team pushing to resolve this.\n• Disposition codes shared (7 Jul); still confirming codes for unanswered calls and re-enlisting rules.\n• A VPN/network connectivity issue for Intrum UK access is being worked around via email-based whitelisting.",
+      "next": "Resolve the inbound call-results file gap; finish SFTP IP whitelisting; standardise wrap-up/disposition codes; run the e2e test once SFTP is ready."
     },
     {
       "area": "Customer Ops & TUPE",
       "owner": "Chris C + HR lead; Phil H",
       "rag": "At risk",
-      "notes": "TUPE / servicing-transfer alignment meeting scheduled Wed 8 Jul (Celina N, Sam C, Will R, Fran B, Lynn K) to confirm whether TUPE is a prerequisite for migration. Phil H drafting a TOM for V2 FTE for the 11 Sep launch. Day-1 headcount and transition phasing depend on wave-1 volumes and TUPE crossover.",
-      "next": "Confirm the TUPE dependency at the 8 Jul meeting; finalise the TOM and phasing."
+      "notes": "• TUPE alignment session held; key open question is whether V1 staff can TUPE to V2 before V1 is novated, given dual-running constraints — agents can't legally operate on both the Ophelos platform and another entity at once.\n• A follow-up session is planned in a week; plan B is standing up separate in-house resources for V2.\n• TUPE staff may not be in scope for day one.\n• Phil H's TOM draft due 17 Jul; Gavin F on-site with Phil H this week to support.",
+      "next": "Resolve the TUPE-before-novation legal question at the follow-up session; finalise the TOM and Day-1 staffing plan."
     },
     {
       "area": "Affordability / I&E",
       "owner": "Celina N; Phil H & Chris K",
       "rag": "In progress",
-      "notes": "Prototype demoed to Phil H and Chris K and agreed to move forward (2 Jul); awaiting Intrum UK internal sign-off. The end-to-end vulnerability flow (data storage, customer/agent views, 6-month review) is still to be designed with Matthew H, Arjun P and Ellie H. Fran B keen on one standardised process.",
-      "next": "Secure Intrum UK internal sign-off; design the end-to-end vulnerability flow."
+      "notes": "• Prototype approved by Phil H and Chris K (2 Jul); presented to the Intrum UK MMT for sign-off.\n• Figma design for the I&E/3PDM workflow being sent to Fran B.\n• End-to-end vulnerability flow still to be designed with Matthew H, Arjun P and Ellie H.",
+      "next": "Secure MMT sign-off; send the Figma design to Fran B; design the end-to-end vulnerability flow."
     },
     {
       "area": "Vulnerability / DMP",
       "owner": "Celina N & Ellie H; Phil H / Gavin F",
       "rag": "At risk",
-      "notes": "3PDM (third-party debt management) is more complex than anticipated - the third-party side isn't fully automated. Desired outcome: an ingestion + flagging system that stops comms when a DMC (debt management company) flag is present and re-engages when a DMC closure is received; Fran shared anonymised sample DMC files. Recommendation is to loop Phil and Gavin rather than David Lang (focused on a separate PI business). David Lang returns 13 Jul, leaving ~2 weeks to agree a simplified internal process. Vulnerable-customer handling through migration and in BAU is still to be confirmed.",
-      "next": "Celina & Ellie to map the 3PDM process before 13 Jul."
+      "notes": "• Proposed 3PDM workflow shared with Fran B (8 Jul): balance adjustments and comms pauses driven off the reconciled DMP file; Ophelos can't detect a broken DMP from a missed payment since V2 can't yet store third-party payment plans; Intrum UK reconciles and manages the DMC relationship.\n• DMP workshop to be scheduled with David Lang (back 13 Jul), Phil H and Leetta.",
+      "next": "Hold the DMP workshop once David Lang is back; confirm vulnerable-customer handling parity V1→V2."
     }
   ]
 }
