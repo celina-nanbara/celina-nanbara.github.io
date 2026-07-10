@@ -102,7 +102,7 @@ function dotColor(hue){return DOT[hue]||DOT.grey}
 function priTag(p){const h=p==="High"?"red":p==="Med"?"amber":"grey";return `<span class="pri"><span class="dot" style="background:${dotColor(h)}"></span>${esc(p||"-")}</span>`}
 function marketTags(m){if(!m)return "";return m.split(/&/).map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}
 function metaItem(k,v){if(!v)return "";return `<span class="m"><b>${esc(k)}:</b>${esc(v)}</span>`}
-const INTRUM_PEOPLE=new Set(["Gavin","Fran B","Phil","Paul V","Neil","Luke","Doug","Cian","Chris K","Lynn"]);
+const INTRUM_PEOPLE=new Set(["Gavin","Fran B","Phil","Paul V","Neil","Luke","Doug","Cian","Chris K","Lynn","Lily","David"]);
 function classifyStakeholders(str){
   const result={ophelos:[],intrum:[]};
   if(!str)return result;
@@ -178,7 +178,6 @@ function render(){
       const contentHtml=parts.length?`<div class="content${parts.length<2?' single':''}">${parts.join('')}</div>`:'';
       html+=`<article class="card">
         <h3 class="title">${esc(r.area)}</h3><div class="tags">${pill(r.rag,RC[r.rag])}</div>
-        <div class="meta">${metaItem('Owner',r.owner)}</div>
         ${contentHtml}
       </article>`;
     });
