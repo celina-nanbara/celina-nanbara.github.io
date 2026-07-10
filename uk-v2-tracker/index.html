@@ -38,8 +38,8 @@ header{background:linear-gradient(120deg,var(--violet-d),var(--violet));color:#f
 #search{flex:1;min-width:170px}
 .count{font-family:var(--body);font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
 .summary{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px}
-.chip{font-family:var(--body);font-size:12px;padding:6px 11px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);display:inline-flex;gap:7px;align-items:center}
-.chip b{color:var(--ink);font-weight:600}
+.chip{font-family:var(--body);font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;display:inline-flex;gap:6px;align-items:center}
+.chip b{font-weight:700}
 .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2.5px color-mix(in srgb, currentColor 18%, transparent)}
 main{padding:8px 0 60px}
 .stage{margin-top:26px}
@@ -102,6 +102,16 @@ function dotColor(hue){return DOT[hue]||DOT.grey}
 function priTag(p){const h=p==="High"?"red":p==="Med"?"amber":"grey";return `<span class="pri"><span class="dot" style="background:${dotColor(h)}"></span>${esc(p||"-")}</span>`}
 function marketTags(m){if(!m)return "";return m.split(/&/).map(s=>s.trim()).filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}
 function metaItem(k,v){if(!v)return "";return `<span class="m"><b>${esc(k)}:</b>${esc(v)}</span>`}
+const INTRUM_PEOPLE=new Set(["Gavin","Fran B","Phil","Paul V","Neil","Luke","Doug","Cian","Chris K","Lynn"]);
+function classifyStakeholders(str){
+  const result={ophelos:[],intrum:[]};
+  if(!str)return result;
+  str.split(',').map(s=>s.trim()).filter(Boolean).forEach(p=>{
+    const base=p.replace(/\s*\([^)]*\)\s*$/,'').trim();
+    (INTRUM_PEOPLE.has(base)?result.intrum:result.ophelos).push(p);
+  });
+  return result;
+}
 function bulletize(text){
   if(!text)return "";
   const lines=String(text).split('\n').map(l=>l.replace(/^[•\-]\s*/,'').trim()).filter(Boolean);
@@ -115,16 +125,17 @@ function initFilters(){
   const statuses=[...new Set(DATA.questions.map(q=>q.status).filter(Boolean))];
   ss.innerHTML='<option value="">All statuses</option>'+statuses.map(s=>`<option>${s}</option>`).join('');
 }
+function statusChip(label,hue,count){const[f,b]=HUE[hue]||HUE.grey;return `<span class="chip" style="background:${b};color:${f}"><b>${count}</b> ${esc(label)}</span>`}
 function summary(){
   const el=document.getElementById('summary');
   if(view==='questions'){
     const order=["Open","To confirm (legal)","In progress","Partially answered","Answered","Parked"];
     const c={}; DATA.questions.forEach(q=>c[q.status]=(c[q.status]||0)+1);
-    el.innerHTML=order.filter(s=>c[s]).map(s=>`<span class="chip"><span class="dot" style="background:${dotColor(SC[s])}"></span>${s} <b>${c[s]}</b></span>`).join('');
+    el.innerHTML=order.filter(s=>c[s]).map(s=>statusChip(s,SC[s],c[s])).join('');
   }else{
     const order=["At risk","In progress","To scope","On track"];
     const c={}; DATA.risks.forEach(r=>c[r.rag]=(c[r.rag]||0)+1);
-    el.innerHTML=order.filter(s=>c[s]).map(s=>`<span class="chip"><span class="dot" style="background:${dotColor(RC[s])}"></span>${s} <b>${c[s]}</b></span>`).join('');
+    el.innerHTML=order.filter(s=>c[s]).map(s=>statusChip(s,RC[s],c[s])).join('');
   }
 }
 function render(){
@@ -145,11 +156,12 @@ function render(){
       g.forEach(q=>{
         const parts=[blk('Current answer / decision',q.answer,'answer'),blk('Next',q.next,'next')].filter(Boolean);
         const contentHtml=parts.length?`<div class="content${parts.length<2?' single':''}">${parts.join('')}</div>`:'';
+        const sh=classifyStakeholders(q.stakeholders);
         html+=`<article class="card">
           <h3 class="title">${esc(q.question)}</h3>
           ${q.detail?`<div class="subtitle">${esc(q.detail)}</div>`:''}
           <div class="tags">${pill(q.status,SC[q.status])}${priTag(q.priority)}${marketTags(q.market)}</div>
-          <div class="meta">${metaItem('Owner',q.owner)}${metaItem('Stakeholders',q.stakeholders)}</div>
+          <div class="meta">${metaItem('Owner',q.owner)}${metaItem('Ophelos',sh.ophelos.join(', '))}${metaItem('Intrum',sh.intrum.join(', '))}</div>
           ${contentHtml}
         </article>`;
       });
