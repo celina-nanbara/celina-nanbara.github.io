@@ -1,5 +1,5 @@
 {
-  "updated": "10 Jul 2026",
+  "updated": "16 Jul 2026",
   "launch": "2026-09-11",
   "questions": [
     {
@@ -11,8 +11,8 @@
       "stakeholders": "Paddy, George, Paul V, Neil, Luke, Lily",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Metro Bank (Wave 3, highest complexity, banking-regulated): kick-off held early Jul; follow-up session 16 Jul.\n• Oodle: kicked off 3 Jul; DD scope covers BCP, DR, SLAs, data protection, subcontracting; on-site visit planned Aug.\n• Three: re-engagement needed, may escalate via a procurement contact.\n• Virgin Media: schedule V2 kick-off call.\n• Manuel's contractual guidance: Philips needs no novation instrument (Intrum UK is already the contracting supplier — internal allocation only); Klarna uses an Accession Agreement, not a novation letter; Huurflits/Rentfinder needs a novation letter.\n• Target: indicative client-by-client migration plan on paper by end Jul/early Aug.\n• I&E, 3PDM and QA capabilities are required for UK clients, particularly regulated ones.",
-      "next": "• V2 demo for Metro Bank and Oodle.\n• Re-engage Three via procurement.\n• Trigger the novation letter for Huurflits/Rentfinder.\n• Confirm Klarna's Accession Agreement route with Manuel."
+      "answer": "• Metro Bank (Wave 3, highest complexity, banking-regulated): in-person platform demo held 16 Jul, addressing most of their previously raised concerns; QA agreed to sit with Intrum UK, with platform monitoring sitting centrally with Ophelos.\n• Oodle: kicked off 3 Jul; DD scope covers BCP, DR, SLAs, data protection, subcontracting; on-site visit planned Aug.\n• Three: re-engagement needed, may escalate via a procurement contact.\n• Virgin Media: schedule V2 kick-off call.\n• Manuel's contractual guidance: Philips needs no novation instrument (Intrum UK is already the contracting supplier — internal allocation only); Klarna uses an Accession Agreement, not a novation letter; Huurflits/Rentfinder needs a novation letter.\n• Target: indicative client-by-client migration plan on paper by end Jul/early Aug.\n• I&E, 3PDM and QA capabilities are required for UK clients, particularly regulated ones.",
+      "next": "• V2 demo for Oodle.\n• Schedule the Metro Bank target operating model meeting (~2 weeks out); Paddy to arrange introductions with Phil and the Intrum UK leadership team.\n• Re-engage Three via procurement.\n• Trigger the novation letter for Huurflits/Rentfinder.\n• Confirm Klarna's Accession Agreement route with Manuel."
     },
     {
       "stage": "Onboarding & Contract",
@@ -179,7 +179,7 @@
       "stakeholders": "Fran B, Phil, Chris K, Matthew, Arjun",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Prototype approved by Phil and Chris K (2 Jul); Fran B confirmed (7 Jul) that the Intrum UK MMT has signed off.\n• Sarah assigned to the back-end build.\n• End-to-end vulnerability flow (form data storage, customer/agent views, 6-month review) still to be designed with Matthew, Arjun and Ellie.",
+      "answer": "• Prototype approved by Phil and Chris K (2 Jul); Fran B confirmed (7 Jul) that the Intrum UK MMT has signed off.\n• Sarah assigned to the back-end build; being mapped to the Standard Financial Statement (SFS) framework, in collaboration with the Intrum UK compliance team.\n• End-to-end vulnerability flow (form data storage, customer/agent views, 6-month review) still to be designed with Matthew, Arjun and Ellie.",
       "next": "Track the I&E back-end build (Sarah); design the end-to-end vulnerability flow with Matthew, Arjun and Ellie."
     },
     {
@@ -238,9 +238,9 @@
       "owner": "Celina",
       "stakeholders": "Matthew, Fran B, Phil, Arjun",
       "priority": "High",
-      "status": "Open",
-      "answer": "• See Risk: Vulnerability/DMP for the latest DMP workflow progress.",
-      "next": "Confirm vulnerable-customer policy parity V1→V2, and migration handling."
+      "status": "In progress",
+      "answer": "• See Risk: Vulnerability/DMP for the latest DMP workflow progress.\n• GDPR (not FCA) may restrict sharing vulnerability data with Intrum UK even within the same group; per-client sign-off as data controller is required via a contract addendum (e.g. Oodle) before it can be shared.\n• Recommended approach: fold a data-transfer notice into the goodbye/welcome migration comms; if a customer objects, their account is returned to the client.",
+      "next": "Confirm vulnerable-customer policy parity V1→V2, and migration handling; get per-client sign-off for vulnerability data sharing; finalise the goodbye/welcome comms wording."
     },
     {
       "stage": "Customer Care",
@@ -251,8 +251,8 @@
       "stakeholders": "Ellie, Fran B, David",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Proposed 3PDM workflow shared with Fran B (8 Jul): Ophelos updates balance adjustments and pauses comms based on DMP info in the reconciled file; Ophelos can't detect a broken DMP from a missed payment, since V2 can't yet store third-party payment plans; Intrum UK reconciles and manages the DMC relationship directly.\n• DMP workshop to be scheduled with David (back 13 Jul), Phil and Leetta. [Cross-ref: Risk - Vulnerability/DMP]",
-      "next": "Hold the DMP workshop once David is back (w/c 13 Jul); confirm how 3PDM payments are captured for invoicing."
+      "answer": "• DMP workshop held 15 Jul with David's team (Phil, Fran B, David Murdoch, Trevor): ownership sits with David's team, consistent with how they run this today. Flow: DMC sends a remittance/payment file, Intrum reconciles by customer reference (or name) and sends Intrum a reconciled file to update the V2 balance and pause comms; in practice DMCs often ask for an early hold ~1 month before a formal offer, so agents apply a manual 30-day hold and share an up-to-date balance meanwhile, as on Latitude today.\n• DMC tagging isn't yet available in the customer profile; near-term plan is a manual tag-as-DMP button given low volumes (~20 DMPs across 64K open cases), with a fully automated bulk file upload to be scoped as the UK book scales.\n• V2 can't yet store third-party payment plans or attach documents (e.g. I&E forms) — key details are added as a note instead; comms aren't auto-paused on file ingestion yet, so agents pause manually for now.\n• Funds flow: DMC payments land in the Intrum UK NatWest account, reconciled via Atlar before payout; invoicing for external 3PDM payments is being built with V2 engineering.\n• Outcome: positive, proceeding to next stage — process documentation and the funds/finance stream are the remaining open items. [Cross-ref: Risk - Vulnerability/DMP]",
+      "next": "Document the 3PDM process end-to-end (David Murdoch); build the manual tag-as-DMP button and scope automated bulk upload as volumes scale; confirm how 3PDM payments are captured for invoicing; hold a separate funds-flow/banking session with Kian and Doug."
     },
     {
       "stage": "Reporting & Finance",
@@ -287,8 +287,8 @@
       "stakeholders": "Paddy, Neil, Luke, Phil",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Phil's TOM draft (due 17 Jul) will formalise complaints handling, dispute/query exception management, special-case accessibility, queue management and omni-channel handoff — all still open.",
-      "next": "Review Phil's TOM draft (17 Jul) with Fran B and Celina; confirm ownership and cadence for MBRs/QBRs and complaint/dispute handling ahead of Oodle and Metro Bank's due diligence."
+      "answer": "• Phil's TOM draft (due 17 Jul) will formalise complaints handling, dispute/query exception management, special-case accessibility, queue management and omni-channel handoff — all still open.\n• Metro Bank demo (16 Jul) agreed QA sits with Intrum UK and platform monitoring sits centrally with Ophelos; a target operating model meeting is being scheduled (~2 weeks out) to cover QA/QC, customer-outcome monitoring and performance management.",
+      "next": "Review Phil's TOM draft (17 Jul) with Fran B and Celina; confirm ownership and cadence for MBRs/QBRs and complaint/dispute handling ahead of Oodle and Metro Bank's due diligence; confirm how incident communications flow between Ophelos, Intrum UK and Metro Bank (single point of contact vs. simultaneous notification)."
     },
     {
       "stage": "Account Management & Governance",
@@ -296,11 +296,11 @@
       "detail": "Intrum UK asked for confirmation of the V2 data retention period and deletion process (e.g. after 7 years).",
       "market": "UK&IE",
       "owner": "Celina",
-      "stakeholders": "Arjun",
+      "stakeholders": "Arjun, Simon",
       "priority": "Med",
-      "status": "Open",
-      "answer": "• Retention is currently set to 7 years by default, but each market can instruct a different period.\n• The deletion process itself hasn't yet been built or confirmed on V2.",
-      "next": "Confirm and build the V2 deletion process; respond to Intrum UK with the retention/deletion policy."
+      "status": "In progress",
+      "answer": "• 7-year retention is a UK-wide legal/ICO requirement, not solely FCA-driven, so it stays in force regardless of FCA licence status; each Intrum UK market can otherwise apply whatever period it requires (e.g. 2 years post-account closure), with data fully wiped at the end of the period.\n• Auto-deletion already exists on V1; for V2, technical confirmation is pending from Simon (engineering may push back, as Ophelos hasn't yet hit a retention deadline).\n• DSARs: Intrum UK operators raise a ticket and Ophelos fulfils the request (erasure, export, etc.) from the backend, since Intrum UK has no direct database access — work is underway to make this self-serve, with no real change expected from the V1 process.\n• For migrated customers, Intrum UK agents will need full conversation/audit history — V2 has no mechanism yet to ingest Front conversations. Two options are being weighed: keep a minimal Front licence (~£15k/year for 6–7 seats) or export all conversations and store them elsewhere (technically feasible, done for Portugal); a cost-benefit analysis and Paul's sign-off are needed either way.",
+      "next": "• Get Simon's technical confirmation on the V2 auto-deletion mechanism and per-market retention configuration (Arjun).\n• Progress the DSAR self-serve GitHub issue.\n• Complete the cost-benefit analysis on historic conversation access (Front licence vs. export) and get Paul's sign-off."
     },
     {
       "stage": "Account Management & Governance",
@@ -308,11 +308,11 @@
       "detail": "V1 QA runs on external scorecards/exports; clients hold contractual spot-check rights V2 doesn't yet support directly.",
       "market": "UK&IE",
       "owner": "Celina",
-      "stakeholders": "Ellie, Matthew, Arjun",
+      "stakeholders": "Ellie, Matthew, Arjun, Phil",
       "priority": "High",
-      "status": "Open",
-      "answer": "• V2 has no architecture yet for client data access or export; QA scoring stays external to the platform for now.\n• Ophelos retains operational QA; clients' contractual spot-check rights can't yet be met via direct platform access.\n• Decided to explore a restricted client view rather than build full export functionality.",
-      "next": "• Confirm with Intrum UK how they run QA today and what data/access V2 needs to support it.\n• Raise a GitHub problem statement for client spot-check requirements as a market need.\n• Matthew to assess spot-check solution options and confirm whether tagging supports manual QA completion markers."
+      "status": "In progress",
+      "answer": "• Agreed split (16 Jul, Metro Bank demo): QA sits with Intrum UK; platform monitoring sits centrally with Ophelos.\n• Intrum UK already runs its own QA process and tooling (conversations reviewed on one platform, feedback logged on another); building QA into V2 is a low-priority, later-stage item, not needed for day one.\n• For client spot checks: the client selects which cases to spot-check, and Intrum UK raises a ticket giving the client view access to that customer profile — but conversations aren't currently viewable within the customer profile on V2.",
+      "next": "• Confirm whether/when V2 will support in-profile conversation viewing — currently a gap for both Intrum UK's QA and client spot checks via the ticketing route.\n• Raise a GitHub problem statement for client spot-check requirements as a market need.\n• Matthew to confirm whether the tagging system supports manual QA completion markers."
     }
   ],
   "risks": [
@@ -366,11 +366,18 @@
       "next": "Track the I&E back-end build (Sarah); design the end-to-end vulnerability flow with Matthew, Arjun and Ellie."
     },
     {
+      "area": "V2 platform monitoring",
+      "owner": "Maddie / Arjun",
+      "rag": "At risk",
+      "notes": "• No monitoring mechanism currently exists on V2; lack of monitoring on V1 has previously caused incidents (e.g. comms not being sent despite being configured).\n• A monitoring project needs to be near-ready by September — a large piece of work requiring a dedicated engineer; Maddie is sourcing one, suggested from the Platform team.\n• Arjun is scoping Ophelos's contractual compliance obligations with Intrum UK clients; a dedicated Celina/Arjun compliance meeting is being scheduled.",
+      "next": "Confirm the dedicated engineer for the monitoring project; define requirements ahead of handing to engineering; hold the Celina/Arjun compliance scoping meeting."
+    },
+    {
       "area": "Vulnerability / DMP",
       "owner": "Celina & Ellie; Phil / Gavin",
       "rag": "At risk",
-      "notes": "• Proposed 3PDM workflow shared with Fran B (8 Jul): balance adjustments and comms pauses driven off the reconciled DMP file; Ophelos can't detect a broken DMP from a missed payment since V2 can't yet store third-party payment plans; Intrum UK reconciles and manages the DMC relationship.\n• DMP workshop to be scheduled with David (back 13 Jul), Phil and Leetta.",
-      "next": "Hold the DMP workshop once David is back; confirm vulnerable-customer handling parity V1→V2."
+      "notes": "• DMP workshop held 15 Jul: ownership sits with David's team; flow is DMC remittance file → Intrum reconciles by reference/name → reconciled file updates the V2 balance and pauses comms; agents apply a manual 30-day hold in the interim, as on Latitude today.\n• DMC tagging isn't yet available in the customer profile; near-term plan is a manual tag-as-DMP button (volumes are low), with automated bulk file upload to be scoped as UK volumes scale.\n• V2 can't yet store third-party payment plans or attach documents (e.g. I&E forms) — key details are added as a note instead.\n• GDPR (not FCA) may restrict sharing vulnerability data with Intrum UK even within the same group; per-client sign-off via contract addendum is required (e.g. Oodle) — a data-transfer notice is planned within goodbye/welcome migration comms.\n• Outcome: positive, proceeding to next stage; process documentation and the funds/finance stream remain open.",
+      "next": "Document the 3PDM process (David Murdoch); build the manual tag-as-DMP button and scope automated bulk upload; confirm vulnerability data-sharing sign-off per client."
     }
   ]
 }
