@@ -1,5 +1,5 @@
 {
-  "updated": "16 Jul 2026",
+  "updated": "20 Jul 2026",
   "launch": "2026-09-11",
   "questions": [
     {
@@ -35,8 +35,8 @@
       "stakeholders": "Ellie, Paddy, Maddie, Graham, Greg, Mike",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Preferred approach: migrate all V1 payment plans to V2 to avoid running platforms in parallel. Fallback (last resort): V1 keeps collecting into the Ophelos account while V2 runs in parallel, with client agreement.\n• 9 Jul migration review: parallel-running approach agreed with a 30-day overlap to manage risk; Stripe mandate requirements for payment plans being validated (Graham).\n• Data-driven migration threshold for open cases in progress (Mike); broken V1 payment plans move to V2 as standard re-engagement; client-specific disputes resolved pre-migration.\n• Vulnerability tags maintained through migration for compliance audits; historical data to be secured via Databricks.\n• Debt management companies to be notified of the bank account change.\n• Migration is decoupled from go-live — the platform can be live before migration is complete.",
-      "next": "• Confirm the case-volume migration threshold (Mike).\n• Confirm compliance requirements for migrating vulnerable-customer data with Arjun/Matthew.\n• Notify DMCs of the bank account change.\n• Share the 9 Jul migration meeting output with Fran B's team."
+      "answer": "• Preferred approach: migrate all V1 payment plans to V2 to avoid running platforms in parallel. Fallback (last resort): V1 keeps collecting into the Ophelos account while V2 runs in parallel, with client agreement.\n• 9 Jul migration review: parallel-running approach agreed with a 30-day overlap to manage risk; Stripe mandate requirements for payment plans being validated (Graham).\n• Data-driven migration threshold for open cases in progress (Mike); broken V1 payment plans move to V2 as standard re-engagement; client-specific disputes resolved pre-migration.\n• Vulnerability tags maintained through migration for compliance audits; historical data to be secured via Databricks.\n• Debt management companies to be notified of the bank account change.\n• Migration is decoupled from go-live — the platform can be live before migration is complete.\n• 17 Jul engineering update: four possible migration paths being weighed per client — big bang (single cutover, stop V1), phased (new cases only to V2, V1 runs down), hybrid (new cases plus selected simple V1 cases), or closing cases where volume/value doesn't justify migrating.\n• Working assumption: big bang for Oodle (highest payment-plan value; would preserve plans but needs a way to translate vulnerability markers) and, on the France side, for Klarna (dual API ingestion into both V1 and V2 is out of scope); most other V1 clients are expected to be low enough value that cases are closed rather than migrated.\n• Open questions before the approach is finalised: migrate historic payments or only current balances; whether payment methods/plans can move across Stripe Connect accounts (current expectation: possible for card — Veronica has documented initial findings); whether migrated cases can resume at the right comms journey stage; what historic/vulnerability data can legally be transferred.\n• Arjun flagged FCA/Consumer Duty considerations: moving a payment mandate to a new merchant account may need customer re-authorisation, and V1 vs V2 T&Cs need comparing.\n• Indicative timeline: September go-live needs no migration (new clients only); Oodle unlikely before Oct given DD timelines.\n• Separate migration kick-off (17 Jul) covered cohort handling in more detail; a large-scale technical spike is planned to confirm whether full historic payment history can be migrated or only current balances; a working figure of ~640 vulnerable-customer cases was flagged for a severity review as part of scoping (to confirm — this is a subset, not the full ~2,600 flagged vulnerable across the book).",
+      "next": "• Confirm the case-volume migration threshold (Mike).\n• Confirm compliance requirements for migrating vulnerable-customer data with Arjun/Matthew.\n• Notify DMCs of the bank account change.\n• Share the 9 Jul migration meeting output with Fran B's team.\n• Camilla to scope historic-payment migration complexity and confirm Stripe payment-method portability across Connect accounts with the payments team.\n• Confirm how migrated cases resume at the right comms journey stage.\n• Ellie/Celina/Arjun to meet (w/c 20 Jul) on vulnerability/historic-data-transfer compliance.\n• Mike/Ellie/Celina to confirm whether migrating Oodle & Klarna payment plans is worth it vs. running Oodle on V1 for a few months post cutover."
     },
     {
       "stage": "Communications",
@@ -155,8 +155,8 @@
       "stakeholders": "Chris C, Charly, Chia-Ling, Veronica, Fran B, Phil",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Charly identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.",
-      "next": "• Complete Phil's Stripe onboarding form.\n• Define Stripe Connect access management.\n• Loop in Charly or Chris C."
+      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Charly identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• UK V2 Finance Demo + Stripe Connect session scheduled 21 Jul: Chris/Charly to cover Stripe Connect set-up and clarifications.",
+      "next": "• Complete Phil's Stripe onboarding form.\n• Define Stripe Connect access management.\n• Loop in Charly or Chris C.\n• Attend the 21 Jul Finance Demo + Stripe Connect session."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -179,8 +179,8 @@
       "stakeholders": "Fran B, Phil, Chris K, Matthew, Arjun",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Prototype approved by Phil and Chris K (2 Jul); Fran B confirmed (7 Jul) that the Intrum UK MMT has signed off.\n• Sarah assigned to the back-end build; being mapped to the Standard Financial Statement (SFS) framework, in collaboration with the Intrum UK compliance team.\n• End-to-end vulnerability flow (form data storage, customer/agent views, 6-month review) still to be designed with Matthew, Arjun and Ellie.",
-      "next": "Track the I&E back-end build (Sarah); design the end-to-end vulnerability flow with Matthew, Arjun and Ellie."
+      "answer": "• Prototype approved by Phil and Chris K (2 Jul); Fran B confirmed (7 Jul) that the Intrum UK MMT has signed off.\n• Sarah assigned to the back-end build; being mapped to the Standard Financial Statement (SFS) framework, in collaboration with the Intrum UK compliance team.\n• End-to-end vulnerability flow (form data storage, customer/agent views, 6-month review) still to be designed with Matthew, Arjun and Ellie.\n• To confirm (17 Jul platform demo): whether the I&E build already flags customer expenditure exceeding national averages and whether spending-guideline thresholds are configurable — following up with Sarah's build team.",
+      "next": "Track the I&E back-end build (Sarah); design the end-to-end vulnerability flow with Matthew, Arjun and Ellie; confirm whether spending-guideline/national-average flagging is built into the I&E model."
     },
     {
       "stage": "Customer Care",
@@ -191,8 +191,8 @@
       "stakeholders": "Ellie, Wayne",
       "priority": "High",
       "status": "In progress",
-      "answer": "• At launch: UK clients on a UK hub, IE clients on an IE hub, merging into a single hub later (multinational set-up, as used for Klarna).\n• Multinational hub workshop held to refine requirements — this build isn't Klarna-specific; it's the foundation for any multinational client, including Philips, and is needed for both the FR and UK go-lives.\n• Separately, restructuring Irish operations under the UK remit is being debated; a decision is pending, tied to Stripe/banking readiness for the September timeline.",
-      "next": "Finalise the UK hub + IE hub launch plan; scope the later single-hub merge; resolve whether Irish operations sit under the UK remit."
+      "answer": "• At launch: UK clients on a UK hub, IE clients on an IE hub, merging into a single hub later (multinational set-up, as used for Klarna).\n• Multinational hub workshop held to refine requirements — this build isn't Klarna-specific; it's the foundation for any multinational client, including Philips, and is needed for both the FR and UK go-lives.\n• Separately, restructuring Irish operations under the UK remit is being debated; a decision is pending, tied to Stripe/banking readiness for the September timeline.\n• 17 Jul: UK production environment stood up — hub.next.intrum.co.uk is live with database schemas migrated, and most of the team has access; application wiring/configuration is starting. FR prod is deployed but waiting on Intrum-side domain delegation.",
+      "next": "Finalise the UK hub + IE hub launch plan; scope the later single-hub merge; resolve whether Irish operations sit under the UK remit; complete application wiring/configuration on the UK hub now infra is live."
     },
     {
       "stage": "Customer Care",
@@ -275,8 +275,8 @@
       "stakeholders": "Fran B, Doug, Cian",
       "priority": "Med",
       "status": "In progress",
-      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance."
+      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]\n• UK V2 Finance Demo scheduled 21 Jul: Chris/Noah to cover the V2 invoicing/reporting demo.",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; attend the 21 Jul finance demo covering invoicing/reporting."
     },
     {
       "stage": "Account Management & Governance",
@@ -320,15 +320,15 @@
       "area": "Payment provider (Stripe)",
       "owner": "Payments team / Martin",
       "rag": "On track",
-      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe.\n• Charly is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.",
-      "next": "Complete the Stripe onboarding form; confirm Merchant IDs; run the e2e payment test once staging is ready."
+      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe.\n• Charly is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• Finance Demo + Stripe Connect session scheduled 21 Jul (Chris/Charly).\n• Separately, migration work (17 Jul) is assessing whether V1 payment methods/plans can be moved across Stripe Connect accounts — current expectation is possible for card; Veronica has documented initial findings.",
+      "next": "Complete the Stripe onboarding form; confirm Merchant IDs; run the e2e payment test once staging is ready; attend the 21 Jul Finance Demo + Stripe Connect session."
     },
     {
       "area": "Local bank a/c (NatWest) & Atlar",
       "owner": "Doug / Fran B; Sam",
       "rag": "In progress",
-      "notes": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul), progressing to project initiation.\n• Ophelos proposed end-of-day statements + one daily payment file to start.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a bank account per client.\n• Fran B confirmed a separate EUR account will be set up for IE clients.",
-      "next": "Set up the EUR account for IE clients; progress the Atlar integration now costs are approved."
+      "notes": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul), progressing to project initiation.\n• Ophelos proposed end-of-day statements + one daily payment file to start.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a bank account per client.\n• Fran B confirmed a separate EUR account will be set up for IE clients.\n• 16 Jul: a chaser to NatWest was flagged as needed to get an updated project schedule.",
+      "next": "Set up the EUR account for IE clients; progress the Atlar integration now costs are approved; send NatWest a chaser on H2H project scheduling (Fran B)."
     },
     {
       "area": "Letter provider (Adare)",
@@ -341,8 +341,8 @@
       "area": "Invoicing",
       "owner": "Chris C",
       "rag": "In progress",
-      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance."
+      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.\n• Finance Demo scheduled 21 Jul (Chris/Noah) will cover V2 invoicing/reporting.",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; attend the 21 Jul finance demo."
     },
     {
       "area": "Telephony (AWS Connect)",
