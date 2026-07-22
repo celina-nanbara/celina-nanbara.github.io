@@ -1,5 +1,5 @@
 {
-  "updated": "20 Jul 2026",
+  "updated": "22 Jul 2026",
   "launch": "2026-09-11",
   "questions": [
     {
@@ -11,8 +11,8 @@
       "stakeholders": "Paddy, George, Paul V, Neil, Luke, Lily",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Metro Bank (Wave 3, highest complexity, banking-regulated): in-person platform demo held 16 Jul, addressing most of their previously raised concerns; QA agreed to sit with Intrum UK, with platform monitoring sitting centrally with Ophelos.\n• Oodle: kicked off 3 Jul; DD scope covers BCP, DR, SLAs, data protection, subcontracting; on-site visit planned Aug.\n• Three: re-engagement needed, may escalate via a procurement contact.\n• Virgin Media: schedule V2 kick-off call.\n• Manuel's contractual guidance: Philips needs no novation instrument (Intrum UK is already the contracting supplier — internal allocation only); Klarna uses an Accession Agreement, not a novation letter; Huurflits/Rentfinder needs a novation letter.\n• Target: indicative client-by-client migration plan on paper by end Jul/early Aug.\n• I&E, 3PDM and QA capabilities are required for UK clients, particularly regulated ones.",
-      "next": "• V2 demo for Oodle.\n• Schedule the Metro Bank target operating model meeting (~2 weeks out); Paddy to arrange introductions with Phil and the Intrum UK leadership team.\n• Re-engage Three via procurement.\n• Trigger the novation letter for Huurflits/Rentfinder.\n• Confirm Klarna's Accession Agreement route with Manuel."
+      "answer": "• Metro Bank (Wave 3, highest complexity, banking-regulated): in-person platform demo held 16 Jul, addressing most of their previously raised concerns — feedback included \"it ticks more boxes than I thought\"; QA agreed to sit with Intrum UK, with platform monitoring sitting centrally with Ophelos.\n• Oodle: kicked off 3 Jul; DD scope covers BCP, DR, SLAs, data protection, subcontracting; on-site visit planned Aug.\n• Three: re-engagement needed, may escalate via a procurement contact.\n• Virgin Media: schedule V2 kick-off call.\n• Manuel's contractual guidance: Philips needs no novation instrument (Intrum UK is already the contracting supplier — internal allocation only); Klarna uses an Accession Agreement, not a novation letter; Huurflits/Rentfinder needs a novation letter.\n• Target: indicative client-by-client migration plan on paper by end Jul/early Aug.\n• I&E, 3PDM and QA capabilities are required for UK clients, particularly regulated ones.\n• 22 Jul SteerCo: platform deep-dive sessions being organised per module over the next 2 weeks (Roman/Celina), with recordings uploaded to Notion for the wider UK team.",
+      "next": "• V2 demo for Oodle.\n• Schedule the Metro Bank target operating model meeting (~2 weeks out); Paddy to arrange introductions with Phil and the Intrum UK leadership team.\n• Re-engage Three via procurement.\n• Trigger the novation letter for Huurflits/Rentfinder.\n• Confirm Klarna's Accession Agreement route with Manuel.\n• Schedule and run the platform deep-dive sessions; upload recordings to Notion."
     },
     {
       "stage": "Onboarding & Contract",
@@ -23,8 +23,8 @@
       "stakeholders": "Paddy, Paul V, Neil, Luke",
       "priority": "High",
       "status": "In progress",
-      "answer": "• London Mint dropped entirely — they appointed an alternative DCA.\n• BP Pulse (net new, EV charging): ~200 accounts/month + ~10,000 backlog, CSV integration, 6-week pilot. Onboarding pack sent 8 Jul; DD w/c 20 Jul; UAT sign-off 21 Aug; contract w/c 24 Aug; target go-live 11 Sep.\n• Prima (net new): ~3,500 accounts/month, CSV integration. Commercials review 9 Jul; contract & pack sent 10 Jul; DD w/c 13 Jul; target go-live mid-Sep.\n• Oodle (~500 accounts/month, FCA-regulated): being considered as wave 1.5/hedge — more complex due to regulatory DD; a strong TOM presentation will be key to keeping them on track.\n• Virgin Media (Irish tenant) discussed as a secondary hedge — could start end of Aug but won't be ready for Sep.\n• Risks flagged: legal/DD capacity for BP Pulse and Prima (Fran B checking); Prima's availability during peak holiday season (Luke checking).",
-      "next": "• Hold BP Pulse and Prima to their DD/UAT timelines.\n• Accelerate Oodle as a hedge (Paul V to sponsor board-level engagement).\n• Monitor Virgin Media as a secondary hedge."
+      "answer": "• London Mint dropped entirely — they appointed an alternative DCA.\n• BP Pulse (net new, EV charging): ~200 accounts/month + ~10,000 backlog, CSV integration, 6-week pilot. Onboarding pack sent 8 Jul; DD w/c 20 Jul; UAT sign-off 21 Aug; contract w/c 24 Aug; target go-live 11 Sep.\n• Prima (net new): ~3,500 accounts/month, CSV integration. Commercials review 9 Jul; contract & pack sent 10 Jul; DD w/c 13 Jul; target go-live mid-Sep — DD needs to complete within the next ~3 weeks to hold that date.\n• Oodle (~500 accounts/month, FCA-regulated): being considered as wave 1.5/hedge — more complex due to regulatory DD; a strong TOM presentation will be key to keeping them on track.\n• Virgin Media (Irish tenant) discussed as a secondary hedge — could start end of Aug but won't be ready for Sep.\n• Risks flagged: legal/DD capacity for BP Pulse and Prima (Fran B checking); Prima's availability during peak holiday season (Luke checking).\n• 22 Jul SteerCo: resourcing being reallocated to unblock onboarding DD, including using AI tools to speed up the response process.",
+      "next": "• Hold BP Pulse and Prima to their DD/UAT timelines.\n• Phil to confirm BP Pulse requirements and DD status with Neil, and backlog volume (Luke), following tomorrow's call.\n• Celina to confirm Prima DD resourcing by end of this week; Phil/Luke to report any Prima client questions and schedule a follow-up next week.\n• Accelerate Oodle as a hedge (Paul V to sponsor board-level engagement).\n• Monitor Virgin Media as a secondary hedge."
     },
     {
       "stage": "Ingestion & Placement",
@@ -36,7 +36,7 @@
       "priority": "High",
       "status": "In progress",
       "answer": "• Preferred approach: migrate all V1 payment plans to V2 to avoid running platforms in parallel. Fallback (last resort): V1 keeps collecting into the Ophelos account while V2 runs in parallel, with client agreement.\n• 9 Jul migration review: parallel-running approach agreed with a 30-day overlap to manage risk; Stripe mandate requirements for payment plans being validated (Graham).\n• Data-driven migration threshold for open cases in progress (Mike); broken V1 payment plans move to V2 as standard re-engagement; client-specific disputes resolved pre-migration.\n• Vulnerability tags maintained through migration for compliance audits; historical data to be secured via Databricks.\n• Debt management companies to be notified of the bank account change.\n• Migration is decoupled from go-live — the platform can be live before migration is complete.\n• 17 Jul engineering update: four possible migration paths being weighed per client — big bang (single cutover, stop V1), phased (new cases only to V2, V1 runs down), hybrid (new cases plus selected simple V1 cases), or closing cases where volume/value doesn't justify migrating.\n• Working assumption: big bang for Oodle (highest payment-plan value; would preserve plans but needs a way to translate vulnerability markers) and, on the France side, for Klarna (dual API ingestion into both V1 and V2 is out of scope); most other V1 clients are expected to be low enough value that cases are closed rather than migrated.\n• Open questions before the approach is finalised: migrate historic payments or only current balances; whether payment methods/plans can move across Stripe Connect accounts (current expectation: possible for card — Veronica has documented initial findings); whether migrated cases can resume at the right comms journey stage; what historic/vulnerability data can legally be transferred.\n• Arjun flagged FCA/Consumer Duty considerations: moving a payment mandate to a new merchant account may need customer re-authorisation, and V1 vs V2 T&Cs need comparing.\n• Indicative timeline: September go-live needs no migration (new clients only); Oodle unlikely before Oct given DD timelines.\n• Separate migration kick-off (17 Jul) covered cohort handling in more detail; a large-scale technical spike is planned to confirm whether full historic payment history can be migrated or only current balances; a working figure of ~640 vulnerable-customer cases was flagged for a severity review as part of scoping (to confirm — this is a subset, not the full ~2,600 flagged vulnerable across the book).",
-      "next": "• Confirm the case-volume migration threshold (Mike).\n• Confirm compliance requirements for migrating vulnerable-customer data with Arjun/Matthew.\n• Notify DMCs of the bank account change.\n• Share the 9 Jul migration meeting output with Fran B's team.\n• Camilla to scope historic-payment migration complexity and confirm Stripe payment-method portability across Connect accounts with the payments team.\n• Confirm how migrated cases resume at the right comms journey stage.\n• Ellie/Celina/Arjun to meet (w/c 20 Jul) on vulnerability/historic-data-transfer compliance.\n• Mike/Ellie/Celina to confirm whether migrating Oodle & Klarna payment plans is worth it vs. running Oodle on V1 for a few months post cutover."
+      "next": "• Confirm the case-volume migration threshold (Mike).\n• Confirm compliance requirements for migrating vulnerable-customer data with Arjun/Matthew.\n• Notify DMCs of the bank account change.\n• Share the 9 Jul migration meeting output with Fran B's team.\n• Camilla to scope historic-payment migration complexity and confirm Stripe payment-method portability across Connect accounts with the payments team.\n• Confirm how migrated cases resume at the right comms journey stage.\n• Ellie/Celina/Arjun to meet (w/c 20 Jul) on vulnerability/historic-data-transfer compliance.\n• Mike/Ellie/Celina to confirm whether migrating Oodle & Klarna payment plans is worth it vs. running Oodle on V1 for a few months post cutover.\n• 21 Jul ops meeting: new case placements will stop 30 days before the platform transition, to minimise customer confusion and let existing disputes resolve before cases move over."
     },
     {
       "stage": "Communications",
@@ -107,8 +107,8 @@
       "stakeholders": "Fran G, Simon",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Shannon started the IE domain and phone number (26 Jun); IE phone number already in scope.\n• IE email domain pending an Intrum group decision (applies across FR/UK/IE).\n• Simon and Fran G are working with Patrik on the domain/DNS changes, escalated to Piotr (infra); domain warming starts once DNS is live.",
-      "next": "Track the Intrum group domain decision; confirm a dedicated IE subdomain + sender ID."
+      "answer": "• Shannon started the IE domain and phone number (26 Jun); IE phone number already in scope.\n• IE email domain pending an Intrum group decision (applies across FR/UK/IE).\n• Simon and Fran G are working with Patrik on the domain/DNS changes, escalated to Piotr (infra); domain warming starts once DNS is live.\n• Progress on the wider Intrum domain work: DNS delegated for intrum.co.uk domains (20 Jul); SendGrid production email is now live for both the UK and France markets (21 Jul), each sending from its own dedicated address — a positive sign for the IE subdomain, though the IE-specific decision is still pending.",
+      "next": "Track the Intrum group domain decision; confirm a dedicated IE subdomain + sender ID; begin domain warming for IE once confirmed."
     },
     {
       "stage": "Communications",
@@ -155,8 +155,8 @@
       "stakeholders": "Chris C, Charly, Chia-Ling, Veronica, Fran B, Phil",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Charly identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• UK V2 Finance Demo + Stripe Connect session scheduled 21 Jul: Chris/Charly to cover Stripe Connect set-up and clarifications.",
-      "next": "• Complete Phil's Stripe onboarding form.\n• Define Stripe Connect access management.\n• Loop in Charly or Chris C.\n• Attend the 21 Jul Finance Demo + Stripe Connect session."
+      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Charly identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• UK V2 Finance Demo + Stripe Connect session held 21 Jul: Stripe Connect enables gross payments, simplifying reconciliation, with Stripe fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required, avoiding unnecessary submissions.",
+      "next": "• Complete Phil's Stripe onboarding form.\n• Define Stripe Connect access management.\n• Loop in Charly or Chris C.\n• Charly to email the required Stripe Connect onboarding fields; Rob Lemon to respond with the information."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -167,8 +167,8 @@
       "stakeholders": "Fran B, Doug, Cian",
       "priority": "High",
       "status": "Answered",
-      "answer": "• Fran B confirmed a separate EUR bank account will be set up for IE clients.",
-      "next": "Intrum to set up an EUR bank account for IE clients; start Atlar integration as soon as possible"
+      "answer": "• Fran B confirmed a separate EUR bank account will be set up for IE clients.\n• Note: the underlying NatWest H2H integration has since stalled (see Risk: Local bank a/c (NatWest) & Atlar) — this could affect the IE account timeline too.",
+      "next": "Intrum to set up an EUR bank account for IE clients; start Atlar integration as soon as possible; monitor the NatWest delay/Revolut contingency for knock-on impact on IE."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -239,8 +239,8 @@
       "stakeholders": "Matthew, Fran B, Phil, Arjun",
       "priority": "High",
       "status": "In progress",
-      "answer": "• See Risk: Vulnerability/DMP for the latest DMP workflow progress.\n• GDPR (not FCA) may restrict sharing vulnerability data with Intrum UK even within the same group; per-client sign-off as data controller is required via a contract addendum (e.g. Oodle) before it can be shared.\n• Recommended approach: fold a data-transfer notice into the goodbye/welcome migration comms; if a customer objects, their account is returned to the client.",
-      "next": "Confirm vulnerable-customer policy parity V1→V2, and migration handling; get per-client sign-off for vulnerability data sharing; finalise the goodbye/welcome comms wording."
+      "answer": "• See Risk: Vulnerability/DMP for the latest DMP workflow progress.\n• GDPR (not FCA) may restrict sharing vulnerability data with Intrum UK even within the same group; per-client sign-off as data controller is required via a contract addendum (e.g. Oodle) before it can be shared.\n• Recommended approach: fold a data-transfer notice into the goodbye/welcome migration comms; if a customer objects, their account is returned to the client.\n• 21 Jul ops meeting: tagging for official debt-respite schemes (e.g. breathing space) is inconsistent, making these cases hard to report on — tracking meanwhile relies on manually reviewing comms threads.",
+      "next": "Confirm vulnerable-customer policy parity V1→V2, and migration handling; get per-client sign-off for vulnerability data sharing; finalise the goodbye/welcome comms wording; get a breathing-space case example (Alexandra) and confirm a reliable way to extract accurate tag data from Front (with Holly), pending Celina's temporary Front access."
     },
     {
       "stage": "Customer Care",
@@ -275,8 +275,8 @@
       "stakeholders": "Fran B, Doug, Cian",
       "priority": "Med",
       "status": "In progress",
-      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]\n• UK V2 Finance Demo scheduled 21 Jul: Chris/Noah to cover the V2 invoicing/reporting demo.",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; attend the 21 Jul finance demo covering invoicing/reporting."
+      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]\n• UK V2 Finance Demo held 21 Jul: V2 auto-generates payouts and tax rates, but Workday entry is still manual pending an automated integration; the team confirmed bank statement lines can be matched against payment providers for reconciliation. Cian to send a current Workday upload example to check against the V2 invoice template.",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
     },
     {
       "stage": "Account Management & Governance",
@@ -320,15 +320,15 @@
       "area": "Payment provider (Stripe)",
       "owner": "Payments team / Martin",
       "rag": "On track",
-      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe.\n• Charly is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• Finance Demo + Stripe Connect session scheduled 21 Jul (Chris/Charly).\n• Separately, migration work (17 Jul) is assessing whether V1 payment methods/plans can be moved across Stripe Connect accounts — current expectation is possible for card; Veronica has documented initial findings.",
-      "next": "Complete the Stripe onboarding form; confirm Merchant IDs; run the e2e payment test once staging is ready; attend the 21 Jul Finance Demo + Stripe Connect session."
+      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe.\n• Charly is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• Finance Demo + Stripe Connect session held 21 Jul: Connect enables gross payments simplifying reconciliation, fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required.\n• Separately, migration work (17 Jul) is assessing whether V1 payment methods/plans can be moved across Stripe Connect accounts — current expectation is possible for card; Veronica has documented initial findings.",
+      "next": "Complete the Stripe onboarding form; confirm Merchant IDs; run the e2e payment test once staging is ready; Charly to send the required onboarding fields, Rob Lemon to respond."
     },
     {
       "area": "Local bank a/c (NatWest) & Atlar",
       "owner": "Doug / Fran B; Sam",
-      "rag": "In progress",
-      "notes": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul), progressing to project initiation.\n• Ophelos proposed end-of-day statements + one daily payment file to start.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a bank account per client.\n• Fran B confirmed a separate EUR account will be set up for IE clients.\n• 16 Jul: a chaser to NatWest was flagged as needed to get an updated project schedule.",
-      "next": "Set up the EUR account for IE clients; progress the Atlar integration now costs are approved; send NatWest a chaser on H2H project scheduling (Fran B)."
+      "rag": "At risk",
+      "notes": "• NatWest H2H pricing proposal received (6 Jul); Intrum costs approved (8 Jul), progressing to project initiation.\n• Ophelos proposed end-of-day statements + one daily payment file to start.\n• Atlar integration strategy confirmed: using Atlar for reconciliation replaces maintaining a bank account per client.\n• Fran B confirmed a separate EUR account will be set up for IE clients.\n• 16 Jul: a chaser to NatWest was flagged as needed to get an updated project schedule.\n• 21 Jul: NatWest progress remains stalled — the bank has been unresponsive, which now threatens the Sep launch timeline. Revolut is being evaluated as a contingency/long-term alternative (indicative cost ~£800/month); Chris C to verify Revolut's costs and integration timeline (targeting end of Aug) and to assess NatWest's progress on a call this Thursday, after which the team will decide whether to proceed with NatWest or pivot.",
+      "next": "Assess NatWest progress on Thursday's call and decide the integration path (NatWest vs. Revolut); verify Revolut costs/timeline in the meantime; set up the EUR account for IE clients; progress the Atlar integration now costs are approved."
     },
     {
       "area": "Letter provider (Adare)",
@@ -341,15 +341,15 @@
       "area": "Invoicing",
       "owner": "Chris C",
       "rag": "In progress",
-      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.\n• Finance Demo scheduled 21 Jul (Chris/Noah) will cover V2 invoicing/reporting.",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; attend the 21 Jul finance demo."
+      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.\n• Finance Demo held 21 Jul: V2 auto-generates payouts/tax rates; Workday entry remains manual for now; bank statement lines can be matched against payment providers for reconciliation.",
+      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
     },
     {
       "area": "Telephony (AWS Connect)",
       "owner": "Celina; Fran B / Jacopo",
       "rag": "On track",
-      "notes": "• AWS is decommissioning Pinpoint end of October; outbound dialing will be built on a new in-house solution instead, avoiding double effort — due end of July, full test suite in August, client rollout end Aug–mid Sep.\n• Outbound at scale won't be ready for the first 2–3 weeks post go-live, but this is acceptable since launch volumes don't need predictive dialing; manual dialing works meanwhile.\n• Inbound is the higher day-one priority; inbound call-results files aren't generated yet — team pushing to resolve this.\n• Disposition codes shared (7 Jul); still confirming codes for unanswered calls and re-enlisting rules.\n• A VPN/network connectivity issue for Intrum UK access is being worked around via email-based whitelisting.",
-      "next": "Resolve the inbound call-results file gap; finish SFTP IP whitelisting; standardise wrap-up/disposition codes; run the e2e test once SFTP is ready."
+      "notes": "• AWS is decommissioning Pinpoint end of October; outbound dialing will be built on a new in-house solution instead, avoiding double effort — due end of July, full test suite in August, client rollout end Aug–mid Sep.\n• Outbound at scale won't be ready for the first 2–3 weeks post go-live, but this is acceptable since launch volumes don't need predictive dialing; manual dialing works meanwhile.\n• Inbound is the higher day-one priority; inbound call-results files aren't generated yet — team pushing to resolve this.\n• Disposition codes shared (7 Jul); still confirming codes for unanswered calls and re-enlisting rules.\n• A VPN/network connectivity issue for Intrum UK access is being worked around via email-based whitelisting.\n• 22 Jul: contact-centre credential sharing progressing for Intrum UK (self-managed on AWS) — a dedicated 1Password vault has been set up to share access with Intrum's TxB team; host/port/auth details for the SFTP integration are being finalised for staging and production.",
+      "next": "Resolve the inbound call-results file gap; finish SFTP IP whitelisting; standardise wrap-up/disposition codes; run the e2e test once SFTP is ready; complete the contact-centre credential handover to Intrum's TxB team via the 1Password vault."
     },
     {
       "area": "Customer Ops & TUPE",
