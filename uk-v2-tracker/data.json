@@ -155,8 +155,8 @@
       "stakeholders": "Chris C, Charly, Chia-Ling, Veronica, Fran B, Phil",
       "priority": "High",
       "status": "In progress",
-      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe (needed for the portal/MOTO and potentially an IVR payment line).\n• Charly identified as the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• UK V2 Finance Demo + Stripe Connect session held 21 Jul: Stripe Connect enables gross payments, simplifying reconciliation, with Stripe fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required, avoiding unnecessary submissions.",
-      "next": "• Complete Phil's Stripe onboarding form.\n• Define Stripe Connect access management.\n• Loop in Charly or Chris C.\n• Charly to email the required Stripe Connect onboarding fields; Rob Lemon to respond with the information."
+      "answer": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; the platform retains super-admin for payout config and fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• UK V2 Finance Demo + Stripe Connect session held 21 Jul: Stripe Connect enables gross payments, simplifying reconciliation, with Stripe fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required, avoiding unnecessary submissions.",
+      "next": "Doug/Cian to complete Stripe onboarding form and send back to Charly."
     },
     {
       "stage": "Payments / Plans / Settlements",
@@ -275,8 +275,8 @@
       "stakeholders": "Fran B, Doug, Cian",
       "priority": "Med",
       "status": "In progress",
-      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review. [Cross-ref: Risk - Invoicing]\n• UK V2 Finance Demo held 21 Jul: V2 auto-generates payouts and tax rates, but Workday entry is still manual pending an automated integration; the team confirmed bank statement lines can be matched against payment providers for reconciliation. Cian to send a current Workday upload example to check against the V2 invoice template.",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
+      "answer": "• Commission/fee invoicing runs manually through Workday (Intrum UK's accounting system); no direct system integration yet.\n• Marking transactions as sent in the ledger prevents duplicate invoices during monthly processing.\n• UK V2 Finance Demo held 21 Jul: V2 auto-generates payouts and tax rates, but Workday entry is still manual pending an automated integration; the team confirmed bank statement lines can be matched against payment providers for reconciliation. Cian to send a current Workday upload example to check against the V2 invoice template.",
+      "next": "Confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
     },
     {
       "stage": "Account Management & Governance",
@@ -320,8 +320,8 @@
       "area": "Payment provider (Stripe)",
       "owner": "Payments team / Martin",
       "rag": "On track",
-      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Merchant IDs not yet confirmed as issued by Stripe.\n• Charly is the right internal expert (back 20 Jul); Chris C as an earlier alternative. Stripe onboarding form being completed by Phil.\n• Finance Demo + Stripe Connect session held 21 Jul: Connect enables gross payments simplifying reconciliation, fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required.\n• Separately, migration work (17 Jul) is assessing whether V1 payment methods/plans can be moved across Stripe Connect accounts — current expectation is possible for card; Veronica has documented initial findings.",
-      "next": "Complete the Stripe onboarding form; confirm Merchant IDs; run the e2e payment test once staging is ready; Charly to send the required onboarding fields, Rob Lemon to respond."
+      "notes": "• Model agreed (1 Jul): clients granted admin access to their Stripe Connect accounts for KYC; platform keeps super-admin for payout config/fee allocations.\n• Staging Connect account configured for Intrum UK; dedicated staging IE account in progress.\n• Finance Demo + Stripe Connect session held 21 Jul: Connect enables gross payments simplifying reconciliation, fees managed via intercompany recharge; confirmed only a reduced subset of onboarding documentation is required.\n• Separately, migration work (17 Jul) is assessing whether V1 payment methods/plans can be moved across Stripe Connect accounts — current expectation is possible for card; Veronica has documented initial findings.",
+      "next": "Doug/Cian to complete Stripe onboarding form and send back to Charly; run the e2e payment test once staging is ready."
     },
     {
       "area": "Local bank a/c (NatWest) & Atlar",
@@ -341,8 +341,8 @@
       "area": "Invoicing",
       "owner": "Chris C",
       "rag": "In progress",
-      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• A short dry-run is being scheduled; Workday upload templates are being collected; sample transaction reports are being anonymised for review.\n• Finance Demo held 21 Jul: V2 auto-generates payouts/tax rates; Workday entry remains manual for now; bank statement lines can be matched against payment providers for reconciliation.",
-      "next": "Run the invoicing dry run; confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
+      "notes": "• Commission/fee invoicing runs manually through Workday; no direct system integration yet.\n• Finance Demo held 21 Jul: V2 auto-generates payouts/tax rates; Workday entry remains manual for now; bank statement lines can be matched against payment providers for reconciliation.",
+      "next": "Confirm the Workday integration path with Finance; check Cian's Workday example against the V2 invoice template."
     },
     {
       "area": "Telephony (AWS Connect)",
