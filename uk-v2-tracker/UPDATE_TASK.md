@@ -12,7 +12,7 @@ Live at: https://celina-nanbara.github.io/uk-v2-tracker/
 
 ## Ready-to-use task prompt
 
-> Update the UK V2 Tracker. Read `uk-v2-tracker/data.json` in the celina-nanbara.github.io repo as the current state. Then review my Gmail, Slack, Notion meeting notes and Gemini meeting notes since the date in `data.json`'s `updated` field, and apply any genuine changes to the questions and risks. Follow UPDATE_TASK.md exactly: keep the lifecycle stages, fields and name formatting as they are; only change rows where there's new information; flag inferences vs confirmed facts; never put sensitive figures (bank account numbers, sort codes, IBANs, card or personal data) in the file. Set `updated` to today. Then commit the updated `data.json` (and `index.html` only if it changed) to `uk-v2-tracker/` with message "Update UK V2 tracker <date>".
+> Update the UK V2 Tracker. Read `uk-v2-tracker/data.json` in the celina-nanbara.github.io repo as the current state. Then review my Gmail, Slack, Notion meeting notes, Granola meeting notes, and Gemini meeting notes since the date in `data.json`'s `updated` field, and apply any genuine changes to the questions and risks. Follow UPDATE_TASK.md exactly: keep the lifecycle stages, fields and name formatting as they are; only change rows where there's new information; flag inferences vs confirmed facts; never put sensitive figures (bank account numbers, sort codes, IBANs, card or personal data) in the file. Set `updated` to today. Then commit the updated `data.json` (and `index.html` only if it changed) to `uk-v2-tracker/` with message "Update UK V2 tracker <date>".
 
 ---
 
@@ -21,7 +21,8 @@ Live at: https://celina-nanbara.github.io/uk-v2-tracker/
 Look for anything dated after `data.json`'s `updated` value.
 
 - **Gmail**: threads touching the workstream. Useful keywords: Adare, Atlar, NatWest, Stripe, novation, TUPE, I&E, affordability, Metro, Ireland, Klarna, hub, Vonage, Philips, invoicing.
-- **Gemini meeting notes**: emails from `gemini-notes@google.com` (subjects are meeting titles, e.g. "UK V2 Project Update", "V1 Plan", "Stripe Connect & V2 Payments"). Open and read the summary + action items.
+- **Gemini meeting notes**: emails from `gemini-notes@google.com` (subjects are meeting titles, e.g. "UK V2 Project Update", "V1 Plan", "Stripe Connect & V2 Payments"). Open and read the summary + action items. These are auto-generated and prone to transcription errors (misspelled names like "Intrim"/"Adair"/"Patty") — treat as lower-confidence and flag accordingly.
+- **Granola meeting notes**: use `query_granola_meetings` for open-ended questions (e.g. "What's new on UK V2 since <date>?") or `list_meetings`/`get_meetings` to browse by date range and pull full notes. Granola notes are captured live by a human host, so they're generally more reliable than auto-generated Gemini notes, but still confirm names/figures before treating as fact.
 - **Slack**: UK V2 channels, e.g. `#external-ophelos-v2-uk-launch`, `#payments`, `#gen-cloud-cross-market`, plus DMs on these topics.
 - **Notion**: meeting notes (SteerCos, UK V2 updates) - search then fetch the relevant pages.
 
@@ -89,12 +90,12 @@ Set up as a local Cowork scheduled task (same shape as the Klarna outbound dashb
 - **Cadence:** Weekly (recommended for a risk tracker). The Klarna task runs Daily; use Daily or Weekdays if you want the same parity, but weekly keeps the diffs meaningful.
 - **Day / time:** Monday 10:00, Europe/London. Adjust to sit just before your SteerCo if you prefer.
 - **Working folder:** your local clone of the `celina-nanbara.github.io` repo, so the task can edit `uk-v2-tracker/data.json` and git commit + push (this is where the GitHub write happens, exactly like the Klarna task).
-- **Connectors enabled in Cowork:** Gmail, Google Drive (for the Gemini notes), Slack, Notion. Databricks is not needed for this task.
+- **Connectors enabled in Cowork:** Gmail, Google Drive (for the Gemini notes), Slack, Notion, Granola. Databricks is not needed for this task.
 - **Model:** default is fine.
 
 **Task prompt to paste:**
 
-> Update the UK V2 Tracker in this repo. Read `uk-v2-tracker/data.json` as the current state and `uk-v2-tracker/UPDATE_TASK.md` for the rules. Review my Gmail, Slack, Notion meeting notes, and the meeting-note emails from gemini-notes@google.com dated after `data.json`'s `updated` value. Apply genuine changes only: update status/answer/next for questions and rag/notes/next for risks where there is new information, leave unchanged rows exactly as they are, flag inferences vs confirmed facts, keep the lifecycle stages, fields and name formatting, and never write sensitive figures (bank account numbers, sort codes, IBANs, card or personal data). Set `updated` to today. Then commit `uk-v2-tracker/data.json` (and `index.html` only if it changed) and push, with message "Update UK V2 tracker <today>". Reply with a short summary of what changed.
+> Update the UK V2 Tracker in this repo. Read `uk-v2-tracker/data.json` as the current state and `uk-v2-tracker/UPDATE_TASK.md` for the rules. Review my Gmail, Slack, Notion meeting notes, Granola meeting notes, and the meeting-note emails from gemini-notes@google.com dated after `data.json`'s `updated` value. Apply genuine changes only: update status/answer/next for questions and rag/notes/next for risks where there is new information, leave unchanged rows exactly as they are, flag inferences vs confirmed facts, keep the lifecycle stages, fields and name formatting, and never write sensitive figures (bank account numbers, sort codes, IBANs, card or personal data). Set `updated` to today. Then commit `uk-v2-tracker/data.json` (and `index.html` only if it changed) and push, with message "Update UK V2 tracker <today>". Reply with a short summary of what changed.
 
 **Notes:**
 - Commit `UPDATE_TASK.md` into the repo (e.g. `uk-v2-tracker/UPDATE_TASK.md`) so the task can read its own rules.
